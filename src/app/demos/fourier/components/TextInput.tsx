@@ -43,25 +43,25 @@ export default function TextInput({ onCommit }: Props) {
   return (
     <div className="space-y-3">
       <div>
-        <label className="text-xs text-neutral-400 mb-1 block">Text</label>
+        <label htmlFor="fourier-text" className="text-xs text-muted mb-1 block">Text</label>
         <input
-          type="text"
+          type="text" id="fourier-text"
           value={text}
           onChange={(e) => setText(e.target.value)}
           maxLength={6}
-          className="w-full rounded-md border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder-neutral-600 focus:border-cyan-400/50 focus:outline-none"
+          className="w-full rounded-md border border-rule bg-paper px-3 py-2 text-sm text-ink placeholder:text-muted focus:border-tech/50 focus:outline-tech"
           placeholder="Enter up to 6 characters"
         />
-        <p className="mt-1 text-[11px] text-neutral-500">
+        <p className="mt-1 text-[11px] text-muted">
           Short, bold characters work best. Multi-letter words trace the outermost outline.
         </p>
       </div>
       <div>
-        <label className="text-xs text-neutral-400 mb-1 block">Font</label>
-        <select
+        <label htmlFor="fourier-font" className="text-xs text-muted mb-1 block">Font</label>
+        <select id="fourier-font"
           value={font}
           onChange={(e) => setFont(e.target.value)}
-          className="w-full rounded-md border border-white/10 bg-black/40 px-3 py-2 text-sm text-white focus:border-cyan-400/50 focus:outline-none"
+          className="w-full rounded-md border border-rule bg-paper px-3 py-2 text-sm text-ink focus:border-tech/50 focus:outline-tech"
         >
           {FONTS.map((f) => (
             <option key={f} value={f}>
@@ -73,12 +73,12 @@ export default function TextInput({ onCommit }: Props) {
       <button
         type="button"
         onClick={generate}
-        className="inline-flex items-center gap-2 rounded-md border border-cyan-400/30 bg-cyan-400/10 px-3 py-2 text-xs font-medium text-cyan-300 hover:bg-cyan-400/20 transition-colors"
+        className="inline-flex items-center gap-2 rounded-md border border-tech/30 bg-tech/10 px-3 py-2 text-xs font-medium text-tech hover:bg-tech/20 transition-colors"
       >
         <Type className="h-3.5 w-3.5" />
         Generate from text
       </button>
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-negative">{error}</p>}
     </div>
   );
 }

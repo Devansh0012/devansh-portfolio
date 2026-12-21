@@ -168,39 +168,40 @@ export default function SortingVisualizer() {
   };
 
   const getBarColor = (index: number) => {
-    if (sortedIndices.includes(index)) return "bg-emerald-500";
-    if (comparingIndices.includes(index)) return "bg-red-500";
-    return "bg-cyan-500";
+    if (sortedIndices.includes(index)) return "bg-positive";
+    if (comparingIndices.includes(index)) return "bg-negative";
+    return "bg-tech";
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="lab bg-paper text-ink">
       <DemoHeader
         title="Sorting Algorithm Visualizer"
         description="Watch sorting algorithms in action"
         actions={
-          <span className="inline-flex items-center gap-2 text-xs text-neutral-500">
-            <Zap aria-hidden="true" className="h-4 w-4 text-cyan-400" />
+          <span className="inline-flex items-center gap-2 text-xs text-muted">
+            <Zap aria-hidden="true" className="h-4 w-4 text-tech" />
             Choose an algorithm below
           </span>
         }
       />
 
       {/* Controls */}
-      <div className="border-b border-white/10 bg-white/5">
-        <div className="mx-auto max-w-7xl px-4 py-4">
+      <div className="border-b border-rule bg-wash">
+        <div className="mx-auto max-w-6xl px-4 py-4">
           <div className="flex flex-wrap items-center gap-4">
             {/* Algorithm Selection */}
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {(["bubble", "quick", "merge"] as Algorithm[]).map((algo) => (
                 <button
                   key={algo}
+                  aria-pressed={algorithm === algo}
                   onClick={() => !sorting && setAlgorithm(algo)}
                   disabled={sorting}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                  className={`px-4 py-2 rounded text-sm font-medium transition-all ${
                     algorithm === algo
-                      ? "bg-cyan-500 text-black"
-                      : "bg-white/10 text-white hover:bg-white/20"
+                      ? "bg-tech text-paper"
+                      : "bg-ink/10 text-ink hover:bg-ink/15"
                   } disabled:opacity-50 disabled:cursor-not-allowed`}
                 >
                   {algo === "bubble"
@@ -212,14 +213,14 @@ export default function SortingVisualizer() {
               ))}
             </div>
 
-            <div className="h-6 w-px bg-white/10" />
+            <div className="hidden sm:block h-6 w-px bg-ink/10" />
 
             {/* Action Buttons */}
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 onClick={startSort}
                 disabled={sorting}
-                className="flex items-center gap-2 px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-black rounded-lg font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center gap-2 px-4 py-2 bg-ink text-paper hover:bg-tech rounded font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Play className="h-4 w-4" />
                 Sort
@@ -227,7 +228,7 @@ export default function SortingVisualizer() {
               <button
                 onClick={generateArray}
                 disabled={sorting}
-                className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center gap-2 px-4 py-2 bg-ink/10 hover:bg-ink/15 text-ink rounded font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <RotateCcw className="h-4 w-4" />
                 Randomize
@@ -238,8 +239,8 @@ export default function SortingVisualizer() {
       </div>
 
       {/* Visualization */}
-      <div className="mx-auto max-w-7xl px-4 py-8">
-        <div className="bg-white/5 border border-white/10 rounded-lg p-8">
+      <div className="mx-auto max-w-6xl px-4 py-8">
+        <div className="bg-wash border border-rule rounded p-3 sm:p-8">
           <div className="flex items-end justify-center gap-0.5 h-[400px]">
             {array.map((value, index) => (
               <div
@@ -255,30 +256,30 @@ export default function SortingVisualizer() {
 
         {/* Info */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white/5 border border-white/10 rounded-lg p-4">
-            <h2 className="font-semibold text-white mb-2">Bubble Sort</h2>
-            <p className="text-sm text-neutral-400">
+          <div className="bg-wash border border-rule rounded p-4">
+            <h2 className="font-semibold text-ink mb-2">Bubble Sort</h2>
+            <p className="text-sm text-muted">
               Time: O(n²) • Space: O(1)
             </p>
-            <p className="text-xs text-neutral-500 mt-2">
+            <p className="text-xs text-muted mt-2">
               Simple but slow. Repeatedly swaps adjacent elements.
             </p>
           </div>
-          <div className="bg-white/5 border border-white/10 rounded-lg p-4">
-            <h2 className="font-semibold text-white mb-2">Quick Sort</h2>
-            <p className="text-sm text-neutral-400">
+          <div className="bg-wash border border-rule rounded p-4">
+            <h2 className="font-semibold text-ink mb-2">Quick Sort</h2>
+            <p className="text-sm text-muted">
               Time: O(n log n) • Space: O(log n)
             </p>
-            <p className="text-xs text-neutral-500 mt-2">
+            <p className="text-xs text-muted mt-2">
               Divide and conquer. Fast in practice.
             </p>
           </div>
-          <div className="bg-white/5 border border-white/10 rounded-lg p-4">
-            <h2 className="font-semibold text-white mb-2">Merge Sort</h2>
-            <p className="text-sm text-neutral-400">
+          <div className="bg-wash border border-rule rounded p-4">
+            <h2 className="font-semibold text-ink mb-2">Merge Sort</h2>
+            <p className="text-sm text-muted">
               Time: O(n log n) • Space: O(n)
             </p>
-            <p className="text-xs text-neutral-500 mt-2">
+            <p className="text-xs text-muted mt-2">
               Stable sort. Consistent performance.
             </p>
           </div>

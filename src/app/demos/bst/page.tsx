@@ -185,7 +185,7 @@ export default function BSTVisualizer() {
           y1={node.y}
           x2={node.left.x}
           y2={node.left.y}
-          stroke="rgba(255,255,255,0.2)"
+          stroke="var(--muted)"
           strokeWidth="2"
         />
       );
@@ -200,7 +200,7 @@ export default function BSTVisualizer() {
           y1={node.y}
           x2={node.right.x}
           y2={node.right.y}
-          stroke="rgba(255,255,255,0.2)"
+          stroke="var(--muted)"
           strokeWidth="2"
         />
       );
@@ -237,15 +237,15 @@ export default function BSTVisualizer() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="lab bg-paper text-ink">
       <DemoHeader
         title="Binary Search Tree Visualizer"
         description="Interactive BST operations and traversals"
       />
 
       {/* Controls */}
-      <div className="border-b border-white/10 bg-white/5">
-        <div className="mx-auto max-w-7xl px-4 py-4">
+      <div className="border-b border-rule bg-wash">
+        <div className="mx-auto max-w-6xl px-4 py-4">
           <div className="flex flex-wrap items-center gap-4">
             {/* A placeholder is not a label: it disappears the moment someone
                 types, and screen readers may not announce it at all. */}
@@ -259,61 +259,62 @@ export default function BSTVisualizer() {
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleInsert()}
               placeholder="Enter value (0-999)"
-              className="min-h-[44px] px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+              className="min-h-[44px] px-4 py-2 bg-paper border border-muted rounded text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-cyan-500"
             />
             <button
               onClick={handleInsert}
-              className="flex items-center gap-2 px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-black rounded-lg font-medium transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-ink text-paper hover:bg-tech rounded font-medium transition-all"
             >
               <Plus className="h-4 w-4" />
               Insert
             </button>
             <button
               onClick={handleDelete}
-              className="flex items-center gap-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-medium transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-negative text-paper hover:underline rounded font-medium transition-all"
             >
               <Trash2 className="h-4 w-4" />
               Delete
             </button>
 
-            <div className="h-6 w-px bg-white/10" />
+            <div className="hidden sm:block h-6 w-px bg-ink/10" />
 
             <button
               onClick={createSampleTree}
-              className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg font-medium transition-all"
+              className="px-4 py-2 bg-ink/10 hover:bg-ink/15 text-ink rounded font-medium transition-all"
             >
               Sample Tree
             </button>
             <button
               onClick={clearTree}
-              className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg font-medium transition-all"
+              className="px-4 py-2 bg-ink/10 hover:bg-ink/15 text-ink rounded font-medium transition-all"
             >
               Clear
             </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 mt-4">
-            <span className="text-sm text-neutral-400">Traversal:</span>
+            <span className="text-sm text-muted">Traversal:</span>
             {(["inorder", "preorder", "postorder"] as const).map((type) => (
               <button
                 key={type}
+                  aria-pressed={traversalType === type}
                 onClick={() => {
                   setTraversalType(type);
                   animateTraversal(type);
                 }}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                className={`px-4 py-2 rounded text-sm font-medium transition-all ${
                   traversalType === type
-                    ? "bg-cyan-500 text-black"
-                    : "bg-white/10 text-white hover:bg-white/20"
+                    ? "bg-tech text-paper"
+                    : "bg-ink/10 text-ink hover:bg-ink/15"
                 }`}
               >
                 <span className="capitalize">{type}</span>
               </button>
             ))}
             {traversalResult.length > 0 && (
-              <div className="ml-4 px-4 py-2 bg-white/10 rounded-lg">
-                <span className="text-sm text-neutral-400">Result: </span>
-                <span className="text-sm text-white font-mono">
+              <div className="ml-4 px-4 py-2 bg-ink/10 rounded">
+                <span className="text-sm text-muted">Result: </span>
+                <span className="text-sm text-ink font-mono">
                   [{traversalResult.join(", ")}]
                 </span>
               </div>
@@ -323,14 +324,14 @@ export default function BSTVisualizer() {
       </div>
 
       {/* Visualization */}
-      <div className="mx-auto max-w-7xl px-4 py-8">
-        <div className="bg-white/5 border border-white/10 rounded-lg p-8">
+      <div className="mx-auto max-w-6xl px-4 py-8">
+        <div className="bg-wash border border-rule rounded p-3 sm:p-8">
           {root ? (
-            <svg width="800" height="500" className="mx-auto">
+            <svg viewBox="0 0 800 500" className="mx-auto w-full max-w-[800px]" aria-label="Binary search tree">
               {renderTree(root)}
             </svg>
           ) : (
-            <div className="h-[500px] flex items-center justify-center text-neutral-500">
+            <div className="h-[500px] flex items-center justify-center text-muted">
               <div className="text-center">
                 <p className="text-lg mb-2">Tree is empty</p>
                 <p className="text-sm">
@@ -343,24 +344,24 @@ export default function BSTVisualizer() {
 
         {/* Info */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white/5 border border-white/10 rounded-lg p-4">
-            <h2 className="font-semibold text-white mb-2">In-Order</h2>
-            <p className="text-sm text-neutral-400">Left → Root → Right</p>
-            <p className="text-xs text-neutral-500 mt-2">
+          <div className="bg-wash border border-rule rounded p-4">
+            <h2 className="font-semibold text-ink mb-2">In-Order</h2>
+            <p className="text-sm text-muted">Left → Root → Right</p>
+            <p className="text-xs text-muted mt-2">
               Returns nodes in sorted order
             </p>
           </div>
-          <div className="bg-white/5 border border-white/10 rounded-lg p-4">
-            <h2 className="font-semibold text-white mb-2">Pre-Order</h2>
-            <p className="text-sm text-neutral-400">Root → Left → Right</p>
-            <p className="text-xs text-neutral-500 mt-2">
+          <div className="bg-wash border border-rule rounded p-4">
+            <h2 className="font-semibold text-ink mb-2">Pre-Order</h2>
+            <p className="text-sm text-muted">Root → Left → Right</p>
+            <p className="text-xs text-muted mt-2">
               Used to copy the tree
             </p>
           </div>
-          <div className="bg-white/5 border border-white/10 rounded-lg p-4">
-            <h2 className="font-semibold text-white mb-2">Post-Order</h2>
-            <p className="text-sm text-neutral-400">Left → Right → Root</p>
-            <p className="text-xs text-neutral-500 mt-2">
+          <div className="bg-wash border border-rule rounded p-4">
+            <h2 className="font-semibold text-ink mb-2">Post-Order</h2>
+            <p className="text-sm text-muted">Left → Right → Root</p>
+            <p className="text-xs text-muted mt-2">
               Used to delete the tree
             </p>
           </div>

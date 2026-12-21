@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devansh Dubey · Three homepage studies</title>
+<style>
+* {box-sizing:border-box}
+:root {--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif}
+body {margin:0;font:16px/1.55 Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+body[data-page="a"] {--bg:#faf8f2;--ink:#24241f;--muted:#635f56;--line:#d6d1c5;--accent:#a2371d}
+body[data-page="b"] {--bg:#12171c;--ink:#f1f4f4;--muted:#afbcca;--line:#37424c;--accent:#89e8da;color-scheme:dark}
+body[data-page="c"] {--bg:#fff;--ink:#182236;--muted:#526278;--line:#d8dfe8;--accent:#1949cb}
+h1,h2,h3,p,figure {margin:0}
+a {text-decoration:none;color:inherit;text-underline-offset:.22em}
+a:hover {text-decoration:underline;color:var(--accent)}
+:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+nav,.links,header,footer,.switch,.between {display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+header,footer,.between {justify-content:space-between}
+button {font:inherit;color:inherit;cursor:pointer}
+.switch {justify-content:center;background:#e9edf0;color:#3b4852;gap:4px;font:13px/1.3 Arial,sans-serif;padding:5px 12px;border-bottom:1px solid #cdd3d8;--accent:#124283}
+.switch a {padding:8px 15px;border-radius:4px}
+.switch a[aria-current] {background:#27333f;color:white}
+.switch span {margin-right:14px}
+.switch small {margin-left:14px;font-size:12px}
+main {width:min(100% - 80px,1000px);margin:auto}
+header {border-bottom:1px solid var(--line);font-size:15px;padding:20px 0;gap:15px}
+header nav {gap:30px}
+header nav a:last-child,.links a,footer a,.more {color:var(--accent)}
+.brand {display:inline-flex;align-items:center;gap:12px}
+.brand svg {color:var(--accent);width:42px;height:35px}
+.links,.more {font-size:15px;font-weight:600;column-gap:25px;row-gap:12px}
+.links a,.more {text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 38%,transparent)}
+.links a:hover,.more:hover {text-decoration-color:currentColor}
+.meta,time {font:13px/1.5 var(--mono);color:var(--muted)}
+.intro {padding:60px 0 52px}
+.intro p {max-width:60ch;margin:18px 0 23px;font-size:20px;line-height:1.55;letter-spacing:-.015em}
+footer {border-top:1px solid var(--line);padding:26px 0 45px;gap:16px;font-size:14px;color:var(--muted)}
+footer nav {gap:20px}
+.list {padding:34px 0 48px}
+.list h2 {font-size:23px;letter-spacing:-.035em}
+.list .between {margin-bottom:14px}
+.row {display:grid;grid-template-columns:155px 1fr auto;align-items:baseline;border-top:1px solid var(--line);gap:18px;padding:16px 0}
+.row b {font-size:18px;letter-spacing:-.02em}
+.row .arrow {color:var(--accent)}
+.row p {margin-top:3px;color:var(--muted);font-size:15px}
+a.row:hover {text-decoration:none}
+.row:hover b {text-decoration:underline}
+#a h1,#a h2,#a .row b {font:normal 76px/1.04 var(--serif);letter-spacing:-.048em}
+#a .intro {padding:52px 0 44px}
+#a .intro p {max-width:62ch;text-wrap:balance}
+#a h1 {margin-top:7px}
+#a .feature {border-block:1px solid var(--ink);padding:37px 0 41px;display:grid;grid-template-columns:1.09fr 1fr;align-items:center;gap:6%}
+#a .feature .meta {color:var(--accent)}
+#a .feature h2 {font-size:clamp(34px,3.2vw,44px);margin:12px 0 16px;line-height:1.06;letter-spacing:-.036em;text-wrap:balance}
+#a .feature p {font-size:17px;margin-bottom:20px;max-width:47ch}
+#a .feature svg {display:block;width:100%;height:auto}
+figcaption {font:italic 16px/1.35 var(--serif);text-align:center;color:var(--muted);margin-top:10px}
+#a .list h2 {font-size:32px}
+#a .row b {font-size:24px;letter-spacing:-.026em}
+#a .row {grid-template-columns:190px 1fr auto}
+#b {max-width:1060px}
+#b h1 {font-size:clamp(44px,5.3vw,74px);line-height:1.1;letter-spacing:-.065em}
+#b .intro {display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+#b .intro p {font-size:19px;color:var(--muted);max-width:41ch}
+#b .intro strong {font-weight:500;color:var(--ink)}
+#b .lab {border-block:1px solid var(--line);padding:22px 0}
+#b .lab .between {gap:8px}
+#b .lab h2 {font-size:19px;letter-spacing:-.02em}
+#b .lab .meta {font-size:12px}
+#b .lab p {max-width:100%;margin:0 0 8px;font-size:14px}
+#b .lab svg {display:block;width:100%;margin:18px 0 12px}
+#b output {font:14px var(--mono);color:var(--accent)}
+#b input {display:block;width:100%;height:32px;margin:4px 0 12px;accent-color:var(--accent);cursor:ew-resize}
+#b .list {border-top:1px solid var(--line)}
+#b .row {grid-template-columns:180px 1fr auto;padding:20px 0}
+#b .row b {font-weight:500;font-size:21px}
+#b .row p {max-width:70ch}
+#c {max-width:1030px}
+#c .layout {display:grid;grid-template-columns:245px 1fr;gap:8%;padding:65px 0 54px}
+#c aside {align-self:start;position:sticky;top:32px}
+#c .brand svg {width:56px;height:48px}
+#c h1 {font-size:34px;line-height:1;letter-spacing:-.055em;margin:24px 0 16px}
+#c aside p {color:var(--muted);margin-bottom:24px}
+#c aside nav {align-items:start;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding:22px 0}
+#c aside nav a {color:var(--accent)}
+#c .list {padding:0 0 42px}
+#c .list:last-child {padding-bottom:0}
+#c .list .between {border-bottom:2px solid var(--ink);margin:0;padding:0 0 12px}
+#c .list h2 {font-size:25px}
+#c .row {grid-template-columns:128px 1fr;border-top:0;border-bottom:1px solid var(--line);padding:18px 0}
+#c .row b {font-size:19px}
+#c .row p {margin-top:6px}
+#c .row span.role {font-size:14px;color:var(--muted);display:block}
+#c .row time {font-size:12px}
+#c .catalog .row {padding:13px 0}
+#c .catalog .row b {color:var(--accent);font-weight:500;font-size:17px}
+@media(max-width:900px){
+  .switch small {display:none}
+  #b .intro {gap:4%}
+  #c .layout {gap:6%;grid-template-columns:214px 1fr}
+  main {width:calc(100% - 48px)}
+  header nav {gap:18px}
+  #a .feature {gap:4%}
+  #a .feature .links {column-gap:16px}
+}
+@media(max-width:750px){
+  .switch span {display:none}
+  .switch a {padding:13px 10px}
+  header {padding:14px 0}
+  header nav {font-size:14px;gap:16px}
+  #a .feature,#b .intro,#c .layout {display:block}
+  #a .feature {padding:28px 0}
+  #a .feature figure {max-width:460px;margin:24px auto 4px}
+  #b .lab {margin-top:40px}
+  #b .intro {padding-bottom:0}
+  #b .list {border-top:none}
+  #c .layout {padding-top:26px}
+  #c aside {position:static;margin-bottom:22px}
+  #c aside nav {flex-direction:row;gap:12px 20px;padding:14px 0}
+  #c aside p {margin-bottom:18px}
+  #c h1 {margin-top:12px}
+  #c .brand svg {width:42px;height:36px}
+  #a .intro,.intro {padding:34px 0}
+  #a .intro p,#b .intro p {font-size:18px;margin:16px 0 20px}
+  #a h1 {font-size:clamp(42px,11vw,64px)}
+  #a .row,#b .row,#c .row {grid-template-columns:1fr auto;gap:5px 10px}
+  .row time,.row .meta {grid-column:1/-1}
+  #a .row b {font-size:22px}
+  #a .feature p {font-size:16px}
+  .links {column-gap:17px}
+  .links,.more {font-size:14px}
+}
+@media(max-width:620px){
+  header nav {width:100%;gap:0 18px}
+  header nav a,aside nav a {display:inline-flex;align-items:center;min-height:38px}
+  header {gap:6px}
+  #c aside nav {gap:0 18px}
+  .switch {padding:3px;gap:0;font-size:12px}
+  .switch a {padding:14px 8px}
+  main {width:calc(100% - 40px)}
+  .between {gap:10px}
+  .list {padding:28px 0}
+}
+@media print {.switch{display:none}}
+</style>
+</head>
+<body data-page="a">
+<nav aria-label="Homepage concept" class="switch">
+  <span>Homepage studies</span>
+  <a href="#journal" aria-current="page">A · Journal</a><a href="#lab">B · Lab</a><a href="#index">C · Index</a>
+  <small>Preview only · Site links open in a new tab</small>
+</nav>
+<template id="identity">
+  <a class="brand" href="https://www.devanshdubey.com/" aria-label="Devansh Dubey, live homepage">
+    <svg viewBox="0 0 52 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4">
+      <path d="M3 4H13A17 17 0 0 1 13 38H3Z"/><path d="M20 4H30A17 17 0 0 1 30 38H20Z"/>
+    </svg>
+  </a>
+</template>
+<template id="destinations">
+  <nav aria-label="Portfolio">
+    <a href="/recruiter">Experience</a><a href="/blog">Writing</a><a href="/demos">Demos</a>
+    <a href="/engineer">Terminal</a><a href="/community">Community</a><a href="../../public/Devansh_Dubey_Resume.pdf">Résumé ↗</a>
+  </nav>
+</template>
+<template id="contact">
+  <nav aria-label="Contact">
+    <a href="mailto:devanshdubey0012@gmail.com">Email</a>
+    <a href="https://github.com/Devansh0012">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/devanshdubey1/">LinkedIn ↗</a>
+    <a href="/rss.xml">RSS</a>
+  </nav>
+</template>
+<main id="a">
+  <header></header>
+  <section class="intro">
+    <div class="meta">Software engineer &nbsp; / &nbsp; Bengaluru, India</div>
+    <h1>Devansh Dubey</h1>
+    <p>I build AI gateways at Palo Alto Networks. I work on how applications find tools and sign in through the Model Context Protocol (MCP).</p>
+    <div class="links"><a href="/recruiter#experience">Work history →</a><a href="mailto:devanshdubey0012@gmail.com">Email me</a><a href="https://github.com/Devansh0012">GitHub ↗</a></div>
+  </section>
+  <section class="feature">
+    <div>
+      <div class="meta">Docxster &nbsp; / &nbsp; August 2025</div>
+      <h2>What happened when 60,000 webhooks arrived in under three minutes?</h2>
+      <p>One slow job could hold up requests from every customer. We split the queue by tenant and let workers signal when the gateway needed to slow down.</p>
+      <div class="links"><a href="/blog/resilient-queues">Read the case study →</a><a href="/demos/rate-limiter">Try the rate limiter →</a></div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 442 210" role="img" aria-label="One queue mixes two tenants. A slow job at the front holds both up. In separate queues tenant B can keep moving.">
+        <defs>
+          <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V5" stroke="#a2371d" stroke-width="2.5"/></pattern>
+          <marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#514f47"/></marker>
+          <g id="jobA"><rect width="23" height="23" fill="#f2d3c4" stroke="#a2371d"/><text x="11.5" y="16.5" text-anchor="middle" fill="#802d18">A</text></g>
+          <g id="jobB"><rect width="23" height="23" fill="#e1e6de" stroke="#485c52"/><text x="11.5" y="16.5" text-anchor="middle" fill="#263f31">B</text></g>
+          <g id="slow"><rect width="39" height="23" fill="url(#hatch)" stroke="#a2371d"/></g>
+        </defs>
+        <g font-family="monospace" font-size="14" fill="#403d37">
+          <text x="10" y="24">Shared queue</text>
+          <text x="10" y="118">Per tenant</text>
+          <g fill="none" stroke="#817c71"><path d="M10 34H310M10 71H310M10 127H310M10 164H310M10 201H310"/><path d="M10 91H430" stroke-dasharray="2 5"/></g>
+          <use href="#jobB" x="56" y="41"/><use href="#jobA" x="86" y="41"/><use href="#jobA" x="116" y="41"/><use href="#jobB" x="146" y="41"/><use href="#jobB" x="176" y="41"/><use href="#jobA" x="206" y="41"/><use href="#jobB" x="236" y="41"/><use href="#slow" x="266" y="41"/>
+          <use href="#jobA" x="176" y="134"/><use href="#jobA" x="206" y="134"/><use href="#jobA" x="236" y="134"/><use href="#slow" x="266" y="134"/>
+          <use href="#jobB" x="162" y="171"/><use href="#jobB" x="192" y="171"/><use href="#jobB" x="222" y="171"/><use href="#jobB" x="252" y="171"/>
+          <path d="M317 52H334M334 43V61M317 145H334M334 136V154" stroke="#a2371d" stroke-width="2"/>
+          <text x="345" y="57" fill="#a2371d">Blocked</text><text x="345" y="150" fill="#a2371d">Blocked</text>
+          <path d="M283 182H336" fill="none" stroke="#514f47" stroke-width="1.4" marker-end="url(#tip)"/><text x="345" y="187" fill="#344c41">Running</text>
+        </g>
+      </svg>
+      <figcaption>With separate queues, B can run while A waits.</figcaption>
+    </figure>
+  </section>
+  <section class="list">
+    <div class="between"><h2>Selected work</h2><a class="more" href="/recruiter#projects">All projects →</a></div>
+    <a class="row" href="/recruiter#experience"><span class="meta">Palo Alto Networks</span><b>Moving MCP registry pagination into the database</b><span class="arrow">→</span></a>
+    <a class="row" href="/recruiter#experience"><span class="meta">Portkey AI</span><b>Counting cached tokens across four model providers</b><span class="arrow">→</span></a>
+    <a class="row" href="/blog/docxster-drive-architecture"><span class="meta">Docxster</span><b>Making scanned documents searchable</b><span class="arrow">→</span></a>
+  </section>
+  <footer>Devansh Dubey</footer>
+</main>
+<main id="b" hidden>
+  <header></header>
+  <section class="intro">
+    <div>
+      <h1>Devansh Dubey</h1>
+      <p>I’m a software engineer at <strong>Palo Alto Networks</strong>. I build gateways that connect AI applications to models and tools.</p>
+      <p>One question I keep coming back to is how much traffic a service should accept when its workers start falling behind.</p>
+      <div class="links"><a href="/blog/resilient-queues">How we handled bursts →</a><a href="mailto:devanshdubey0012@gmail.com">Email me</a></div>
+    </div>
+    <div class="lab">
+      <div class="between"><h2>One burst, ten tokens</h2><span class="meta">Token bucket</span></div>
+      <svg viewBox="0 0 440 146" role="img" aria-label="Each vertical bar is one request. Bars marked with a cross are rejected.">
+        <g stroke="#37424c" stroke-width="1" stroke-dasharray="2 4"><path d="M0 19H440M0 48H440M0 77H440M0 106H440"/></g>
+        <g id="requests"></g>
+        <g fill="#afbcca" font-family="monospace" font-size="12"><text x="6" y="131">01</text><text x="203" y="131">10</text><text x="422" y="131">20</text></g>
+      </svg>
+      <div class="between"><label for="burst">Burst size &nbsp;<strong id="count">14</strong></label><output for="burst" id="out"></output></div>
+      <input type="range" id="burst" min="1" max="20" step="1" value="14">
+      <p>Each request uses one token. This burst arrives before the bucket can refill.</p>
+      <a class="more" href="/demos/rate-limiter">Compare three rate limiters →</a>
+    </div>
+  </section>
+  <section class="list">
+    <div class="between"><h2>Work in production</h2><a class="more" href="/recruiter">Experience →</a></div>
+    <a class="row" href="/recruiter#experience"><span class="meta">Palo Alto Networks</span><div><b>MCP tool discovery</b><p>I moved pagination into the database so the gateway fetches one page of results at a time.</p></div><span class="arrow">→</span></a>
+    <a class="row" href="/recruiter#experience"><span class="meta">Portkey AI</span><div><b>Prompt caching</b><p>I fixed duplicate token counts and separated five-minute cache writes from one-hour writes.</p></div><span class="arrow">→</span></a>
+    <a class="row" href="/blog/docxster-drive-architecture"><span class="meta">Docxster</span><div><b>Document search</b><p>I used OCR and Meilisearch to make scanned files searchable even when a query contains a typo.</p></div><span class="arrow">→</span></a>
+  </section>
+  <footer>Devansh Dubey · Bengaluru</footer>
+</main>
+<main id="c" hidden>
+  <div class="layout">
+    <aside>
+      <h1>Devansh Dubey</h1>
+      <p>Software engineer<br>Bengaluru, India</p>
+      <div class="sidebar"></div>
+      <div class="links"><a href="mailto:devanshdubey0012@gmail.com">Email</a><a href="https://github.com/Devansh0012">GitHub ↗</a><a href="https://www.linkedin.com/in/devanshdubey1/">LinkedIn ↗</a></div>
+    </aside>
+    <div>
+      <section class="list">
+        <div class="between"><h2>Experience</h2><a class="more" href="/recruiter">Full history →</a></div>
+        <a class="row" href="/recruiter#experience"><span class="meta">Jun 2026 – now</span><div><b>Palo Alto Networks</b><span class="role">Software Engineer</span><p>I work on the Portkey gateway. I moved MCP registry pagination into the database and fixed OAuth discovery during client handshakes.</p></div></a>
+        <a class="row" href="/recruiter#experience"><span class="meta">Mar – Jun 2026</span><div><b>Portkey AI</b><span class="role">Backend Engineer</span><p>I integrated Claude on AWS and fixed how the gateway counts cached tokens across four providers.</p></div></a>
+        <a class="row" href="/blog/docxster-drive-architecture"><span class="meta">Dec 2024 – Mar 2026</span><div><b>Docxster</b><span class="role">Intern, then Associate Software Engineer</span><p>I built file management and search for Docxster Drive, including OCR for scanned documents.</p></div></a>
+      </section>
+      <section class="list catalog">
+        <div class="between"><h2>Writing</h2><a class="more" href="/blog">All articles →</a></div>
+        <a class="row" href="/blog/document-schema-builder"><time datetime="2025-11-27">27 Nov 2025</time><b>Testing a document schema before deployment →</b></a>
+        <a class="row" href="/blog/resilient-queues"><time datetime="2025-08-10">10 Aug 2025</time><b>Designing resilient queues for burst traffic →</b></a>
+        <a class="row" href="/blog/observability-playbook"><time datetime="2025-03-18">18 Mar 2025</time><b>My observability playbook for early-stage teams →</b></a>
+      </section>
+      <section class="list catalog">
+        <div class="between"><h2>Interactive demos</h2><a class="more" href="/demos">All five →</a></div>
+        <a class="row" href="/demos/fourier"><span class="meta">Math</span><b>Reconstruct a drawing with Fourier series →</b></a>
+        <a class="row" href="/demos/rate-limiter"><span class="meta">Systems</span><b>Compare rate limiters under a burst of traffic →</b></a>
+        <a class="row" href="/demos/ulam-spiral"><span class="meta">Math</span><b>Plot prime numbers on a spiral →</b></a>
+      </section>
+    </div>
+  </div>
+  <footer>Devansh Dubey</footer>
+</main>
+<script>
+const copy = id => document.getElementById(id).content.cloneNode(true);
+for (const header of document.querySelectorAll('header')) header.append(copy('identity'),copy('destinations'));
+document.querySelector('aside').prepend(copy('identity'));
+document.querySelector('.sidebar').append(copy('destinations'));
+for (const footer of document.querySelectorAll('footer')) footer.append(copy('contact'));
+for (const link of document.querySelectorAll('main a')) {
+  const href = link.getAttribute('href');
+  if (href.startsWith('/')) link.href = 'https://www.devanshdubey.com' + href;
+  if (!href.startsWith('mailto:')) {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
+}
+function selectStudy() {
+  const id = {'#journal':'a','#lab':'b','#index':'c'}[location.hash] || 'a';
+  document.body.dataset.page = id;
+  for (const page of document.querySelectorAll('main')) page.hidden = page.id !== id;
+  for (const link of document.querySelectorAll('.switch a')) {
+    if (link.hash === ({a:'#journal',b:'#lab',c:'#index'})[id]) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',selectStudy);
+selectStudy();
+const slider = document.getElementById('burst');
+function updateBurst() {
+  const size = Number(slider.value);
+  document.getElementById('count').textContent = size;
+  document.getElementById('out').textContent = Math.min(size,10)+' allowed / '+Math.max(0,size-10)+' rejected';
+  const bars = document.getElementById('requests');
+  bars.replaceChildren();
+  for (let i=0;i<20;i++) {
+    const x = 5+i*22;
+    const bar = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const denied = i >= 10 && i < size;
+    bar.setAttribute('d',i >= size ? 'M'+x+' 104h13v2h-13z' : 'M'+x+' 24h13v82h-13z');
+    bar.setAttribute('fill',i >= size ? '#758291' : denied ? '#ffab86' : '#89e8da');
+    bars.append(bar);
+    if (denied) {
+      const cross = document.createElementNS(bar.namespaceURI,'path');
+      cross.setAttribute('d','M'+(x+3)+' 30l7 7m0 -7l-7 7');
+      cross.setAttribute('stroke','#12171c');
+      cross.setAttribute('stroke-width','1.7');
+      bars.append(cross);
+    }
+  }
+}
+slider.addEventListener('input',updateBurst);
+updateBurst();
+</script>
+</body>
+</html>

@@ -57,7 +57,7 @@ export function LetterRadialIntro({
     const stops: Array<() => void> = [];
 
     // letter lift-in
-    delay(() => animate(letterElements, { top: 0 }, transition), 250);
+    stops.push(delay(() => animate(letterElements, { top: 0 }, transition), 250));
 
     // build sequence for orbit placement
     const orbitPlacementSequence: AnimationSequence = [
@@ -74,10 +74,10 @@ export function LetterRadialIntro({
     ];
 
     // play placement sequence
-    delay(() => animate(orbitPlacementSequence), 700);
+    stops.push(delay(() => animate(orbitPlacementSequence), 700));
 
     // start continuous spin for arms and letters
-    delay(() => {
+    stops.push(delay(() => {
       // arms spin clockwise
       arms.forEach((el) => {
         const angle = angleOf(el);
@@ -96,7 +96,7 @@ export function LetterRadialIntro({
         );
         stops.push(() => ctrl.cancel());
       });
-    }, 1300);
+    }, 1300));
 
     return () => stops.forEach((stop) => stop());
   }, [animate, scope]);

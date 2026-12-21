@@ -21,9 +21,13 @@ export function ReadingProgress() {
 
     const update = () => {
       frame = 0;
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const article = document.querySelector("main article");
+      const bottom = article
+        ? article.getBoundingClientRect().bottom + window.scrollY
+        : document.documentElement.scrollHeight;
+      const scrollable = bottom - window.innerHeight;
       // A page shorter than the viewport has nothing to track.
-      setProgress(scrollable <= 0 ? 0 : Math.min(window.scrollY / scrollable, 1));
+      setProgress(scrollable <= 0 ? 0 : Math.max(0, Math.min(window.scrollY / scrollable, 1)));
     };
 
     // Coalesce to one measurement per frame; reading layout on every scroll
@@ -49,10 +53,10 @@ export function ReadingProgress() {
       aria-valuenow={Math.round(progress * 100)}
       aria-valuemin={0}
       aria-valuemax={100}
-      className="sticky top-16 z-40 h-0.5 w-full bg-white/10"
+      className="sticky top-[var(--nav-height)] z-40 h-0.5 w-full bg-rule"
     >
       <div
-        className="reading-progress h-full bg-white"
+        className="reading-progress h-full bg-accent"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>

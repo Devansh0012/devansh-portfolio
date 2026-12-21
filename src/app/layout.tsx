@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import "./globals.css";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/next";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Run before paint so returning visitors never see a flash of the other theme.
+const themeScript = `(() => {
+  let saved;
+  try { saved = localStorage.getItem("theme"); } catch {}
+  if (saved === "dark" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches)) {
+    document.documentElement.classList.add("dark");
+  }
+})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.devanshdubey.com"),
@@ -77,8 +77,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
-  colorScheme: "dark",
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
   // Never block pinch-zoom — capping the scale locks out low-vision users.
@@ -91,8 +90,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link
           rel="alternate"
           type="application/rss+xml"
@@ -100,17 +100,15 @@ export default function RootLayout({
           href="/rss.xml"
         />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-black text-white antialiased`}
-      >
+      <body className={`${GeistSans.variable} ${GeistMono.variable}`}>
         {/* First tab stop: lets keyboard users jump the navbar (Jakob's Law —
             this is the convention they already expect). */}
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <div className="flex min-h-screen flex-col">
+        <div className="flex min-h-dvh flex-col">
           <Navbar />
-          <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+          <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">
             {children}
           </main>
           <Footer />

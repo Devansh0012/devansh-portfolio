@@ -104,7 +104,7 @@ export default function FourierCanvas({
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
+
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -219,5 +219,5 @@ export default function FourierCanvas({
     return () => cancelAnimationFrame(raf);
   }, [width, height, centerX, centerY]);
 
-  return <canvas ref={canvasRef} className="rounded-lg border border-white/10" />;
+  return <canvas aria-label="Fourier series reconstruction" ref={canvasRef} className="h-auto max-w-full rounded border border-rule" />;
 }

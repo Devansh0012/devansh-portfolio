@@ -34,6 +34,7 @@ export async function GET() {
     // Minimal regex markdown→HTML for the feed body; full MDX rendering is
     // overkill here and MDX components wouldn't render in RSS readers anyway.
     const contentHtml = content
+      .replace("<QueueDiagram />", "In separate queues, tenant B can continue processing while tenant A waits.")
       .replace(/^### (.+)$/gm, "<h3>$1</h3>")
       .replace(/^## (.+)$/gm, "<h2>$1</h2>")
       .replace(/^# (.+)$/gm, "<h1>$1</h1>")

@@ -4,6 +4,7 @@ export type SkillCategory = {
 };
 
 export type Experience = {
+  id: string;
   company: string;
   role: string;
   start: string;
@@ -99,13 +100,14 @@ export const education: Education[] = [
 
 export const experiences: Experience[] = [
   {
+    id: "palo-alto-networks",
     company: "Palo Alto Networks",
     role: "Software Engineer",
     start: "Jun 2026",
     end: "Present",
     location: "Bengaluru, India",
     summary:
-      "Continue building Portkey's AI and MCP gateway infrastructure following its acquisition by Palo Alto Networks.",
+      "I joined Palo Alto Networks through the Portkey acquisition and continue to work on the AI and MCP gateways.",
     achievements: [
       "Extended MCP registry listing with database keyset pagination, replacing in-memory pagination with bounded query results.",
       "Fixed OAuth issuer discovery and body-less HTTP response handling during MCP Streamable HTTP handshakes.",
@@ -116,6 +118,7 @@ export const experiences: Experience[] = [
     url: "https://portkey.ai",
   },
   {
+    id: "portkey",
     company: "Portkey AI",
     role: "SDE Backend",
     start: "Mar 2026",
@@ -132,13 +135,14 @@ export const experiences: Experience[] = [
     url: "https://portkey.ai",
   },
   {
+    id: "docxster",
     company: "Docxster",
     role: "Associate Software Engineer",
     start: "Dec 2024",
     end: "Mar 2026",
     location: "Bengaluru, India",
     summary:
-      "Converted from Software Development Intern to Associate Software Engineer while building document automation systems across backend, ML, and frontend surfaces.",
+      "I started as an intern and became an Associate Software Engineer in April 2025. I worked on document storage, search and multilingual processing.",
     achievements: [
       "Architected and developed Docxster Drive, a cloud storage platform with advanced file management, sharing capabilities.",
       "Built intelligent search engine using Meilisearch and Google OCR achieving full-text search across all file types with typo-tolerance.",
@@ -148,13 +152,14 @@ export const experiences: Experience[] = [
     url: "https://docxster.com",
   },
   {
+    id: "gaatha",
     company: "Gaatha - A Tale of Crafts",
     role: "Research and Development Intern",
     start: "Dec 2023",
     end: "Jan 2024",
     location: "Remote",
     summary:
-      "Managed wordpress platform and developed custom plugins to enhance site functionality and user engagement.",
+      "Managed the WordPress platform and developed custom plugins to enhance site functionality and user engagement.",
     achievements: [
       "Implemented geo-targeted content delivery system, serving personalized experiences to 10k+ monthly users.",
       "Optimized WordPress site performance, achieving 15% faster load times via image compression and lazy loading.",

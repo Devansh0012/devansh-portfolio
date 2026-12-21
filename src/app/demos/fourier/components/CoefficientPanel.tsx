@@ -27,14 +27,14 @@ export default function CoefficientPanel({
       const parentRect = parent.getBoundingClientRect();
       const childRect = el.getBoundingClientRect();
       if (childRect.top < parentRect.top || childRect.bottom > parentRect.bottom) {
-        el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        parent.scrollTop += childRect.top - parentRect.top - 32;
       }
     }
   }, [activeIndex]);
 
   if (coefficients.length === 0) {
     return (
-      <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-sm text-neutral-500">
+      <div className="rounded border border-rule bg-wash p-4 text-sm text-muted">
         Coefficients will appear once you provide an input.
       </div>
     );
@@ -44,23 +44,23 @@ export default function CoefficientPanel({
   const total = visible.reduce((s, c) => s + c.amp, 0);
 
   return (
-    <div className="rounded-lg border border-white/10 bg-white/5 overflow-hidden">
-      <div className="px-3 py-2 border-b border-white/10 text-xs text-neutral-400 flex justify-between">
+    <div className="rounded border border-rule bg-wash overflow-hidden">
+      <div className="px-3 py-2 border-b border-rule text-xs text-muted flex justify-between">
         <span>
-          Showing top <span className="text-white">{visible.length}</span> of{" "}
+          Showing top <span className="text-ink">{visible.length}</span> of{" "}
           {coefficients.length} coefficients
         </span>
         <span>
-          t = <span className="text-cyan-300 tabular-nums">{t.toFixed(3)}</span>
+          t = <span className="text-tech tabular-nums">{t.toFixed(3)}</span>
         </span>
       </div>
-      <div className="px-3 py-2 border-b border-white/10 text-[11px] text-neutral-500 font-mono">
+      <div className="px-3 py-2 border-b border-rule text-[11px] text-muted font-mono">
         z(t) = Σ c_k · exp(2πi·k·t)
       </div>
       <div ref={listRef} className="max-h-80 overflow-y-auto">
         <table className="w-full text-xs font-mono">
-          <thead className="bg-black/40 sticky top-0">
-            <tr className="text-neutral-500">
+          <thead className="bg-paper sticky top-0">
+            <tr className="text-muted">
               <th className="text-left px-3 py-2 font-normal">k</th>
               <th className="text-right px-3 py-2 font-normal">freq</th>
               <th className="text-right px-3 py-2 font-normal">|c_k|</th>
@@ -79,8 +79,8 @@ export default function CoefficientPanel({
                   data-coeff-index={i}
                   className={
                     isActive
-                      ? "bg-cyan-400/15 text-cyan-200"
-                      : "text-neutral-300 hover:bg-white/5"
+                      ? "bg-tech/15 text-tech"
+                      : "text-ink hover:bg-wash"
                   }
                 >
                   <td className="px-3 py-1.5">{i}</td>
@@ -93,7 +93,7 @@ export default function CoefficientPanel({
                   <td className="text-right px-3 py-1.5 tabular-nums">
                     {phaseDeg.toFixed(1)}
                   </td>
-                  <td className="text-right px-3 py-1.5 tabular-nums text-neutral-500">
+                  <td className="text-right px-3 py-1.5 tabular-nums text-muted">
                     {share.toFixed(1)}%
                   </td>
                 </tr>

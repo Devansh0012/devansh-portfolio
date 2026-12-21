@@ -3,35 +3,11 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { Route } from "next";
-import {
-  Braces,
-  ChevronRight,
-  Circle,
-  Cpu,
-  Database,
-  Network,
-  Server,
-  ShieldCheck,
-  Terminal as TerminalIcon,
-} from "lucide-react";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { Braces, ChevronRight, Cpu, Network, Terminal as TerminalIcon } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { SITE } from "@/lib/site";
 import { useReducedMotion } from "@/lib/useReducedMotion";
-import {
-  demos,
-  education,
-  experiences,
-  projects,
-  skillCategories,
-  timeline,
-} from "@/lib/data";
+import { demos, education, experiences, projects, skillCategories, timeline } from "@/lib/data";
 
 const Terminal2048 = dynamic(() => import("@/components/games/Terminal2048"), {
   ssr: false,
@@ -117,7 +93,7 @@ const virtualFileSystem: Record<string, VirtualNode> = {
         protocols: ["MCP", "OAuth 2.1", "OpenID Connect", "SSE"],
       },
       null,
-      2
+      2,
     ),
   },
   [`${HOME_PATH}/projects`]: {
@@ -127,7 +103,8 @@ const virtualFileSystem: Record<string, VirtualNode> = {
   [`${HOME_PATH}/projects/README.md`]: {
     type: "file",
     description: "Projects index",
-    content: "Run `projects` to inspect selected work. Use `projects <query>` to filter by technology or title.",
+    content:
+      "Run `projects` to inspect selected work. Use `projects <query>` to filter by technology or title.",
   },
   [`${HOME_PATH}/demos`]: {
     type: "directory",
@@ -150,7 +127,11 @@ const virtualFileSystem: Record<string, VirtualNode> = {
 };
 
 const commandDefinitions: Record<string, CommandDefinition> = {
-  help: { description: "List commands or inspect one command", usage: "help [command]", aliases: ["?"] },
+  help: {
+    description: "List commands or inspect one command",
+    usage: "help [command]",
+    aliases: ["?"],
+  },
   man: { description: "Show command documentation", usage: "man <command>" },
   clear: { description: "Clear terminal output", usage: "clear", aliases: ["cls"] },
   history: { description: "Show command history", usage: "history" },
@@ -161,10 +142,22 @@ const commandDefinitions: Record<string, CommandDefinition> = {
   echo: { description: "Print text", usage: "echo <text>" },
   date: { description: "Show local date and time", usage: "date" },
   whoami: { description: "Inspect the current visitor session", usage: "whoami" },
-  neofetch: { description: "Show the portfolio system profile", usage: "neofetch", aliases: ["sysinfo"] },
+  neofetch: {
+    description: "Show the portfolio system profile",
+    usage: "neofetch",
+    aliases: ["sysinfo"],
+  },
   status: { description: "Show console and network status", usage: "status" },
-  skills: { description: "Inspect the engineering stack", usage: "skills [category]", aliases: ["stack"] },
-  experience: { description: "Show professional experience", usage: "experience", aliases: ["work"] },
+  skills: {
+    description: "Inspect the engineering stack",
+    usage: "skills [category]",
+    aliases: ["stack"],
+  },
+  experience: {
+    description: "Show professional experience",
+    usage: "experience",
+    aliases: ["work"],
+  },
   education: { description: "Show education and qualifications", usage: "education" },
   projects: { description: "List or filter selected projects", usage: "projects [query|--all]" },
   demos: { description: "List or filter interactive demos", usage: "demos [query]" },
@@ -172,8 +165,14 @@ const commandDefinitions: Record<string, CommandDefinition> = {
   blog: { description: "Open the engineering blog", usage: "blog" },
   contact: { description: "Show contact channels", usage: "contact" },
   resume: { description: "Open the public resume", usage: "resume" },
-  open: { description: "Resolve a project, demo, or page", usage: "open <project|demo:id|blog|resume>" },
-  curl: { description: "Query a virtual portfolio endpoint", usage: "curl </health|/api/profile|/api/stack>" },
+  open: {
+    description: "Resolve a project, demo, or page",
+    usage: "open <project|demo:id|blog|resume>",
+  },
+  curl: {
+    description: "Query a virtual portfolio endpoint",
+    usage: "curl </health|/api/profile|/api/stack>",
+  },
   game: { description: "Launch a terminal game", usage: "game <2048|tetris>" },
 };
 
@@ -184,29 +183,24 @@ const aliasMap = Object.entries(commandDefinitions).reduce<Record<string, string
     });
     return map;
   },
-  {}
+  {},
 );
 
-const commandNames = [
-  ...Object.keys(commandDefinitions),
-  ...Object.keys(aliasMap),
-].sort();
+const commandNames = [...Object.keys(commandDefinitions), ...Object.keys(aliasMap)].sort();
 
 const suggestions = ["neofetch", "skills", "projects", "curl /health", "whoami"];
 
 function tokenize(value: string) {
   return (
-    value.match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g)?.map((token) =>
-      token.replace(/^(["'])|(["'])$/g, "")
-    ) ?? []
+    value
+      .match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g)
+      ?.map((token) => token.replace(/^(["'])|(["'])$/g, "")) ?? []
   );
 }
 
 function normalizePath(currentPath: string, target = ".") {
   if (target === "~") return HOME_PATH;
-  const source = target.startsWith("/")
-    ? target.split("/")
-    : `${currentPath}/${target}`.split("/");
+  const source = target.startsWith("/") ? target.split("/") : `${currentPath}/${target}`.split("/");
   const parts: string[] = [];
 
   for (const part of source) {
@@ -262,18 +256,27 @@ function detectClient() {
 
 function JsonOutput({ value }: { value: unknown }) {
   return (
-    <pre className="overflow-x-auto rounded-lg border border-cyan-400/15 bg-cyan-400/[0.04] p-3 text-xs leading-relaxed text-cyan-100">
+    <pre className="overflow-x-auto rounded border border-tech/15 bg-tech/[0.04] p-3 text-xs leading-relaxed text-tech">
       {JSON.stringify(value, null, 2)}
     </pre>
   );
 }
 
 function TerminalLink({ href, children }: { href: string; children: ReactNode }) {
-  const className = "inline-flex items-center gap-1 text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition hover:text-cyan-100";
+  const className =
+    "inline-flex items-center gap-1 text-tech underline decoration-cyan-400/30 underline-offset-4 transition hover:decoration-tech";
   if (href.startsWith("/")) {
-    return <Link href={href as Route} className={className}>{children}</Link>;
+    return (
+      <Link href={href as Route} className={className}>
+        {children}
+      </Link>
+    );
   }
-  return <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
+    </a>
+  );
 }
 
 export default function TerminalMode() {
@@ -305,7 +308,7 @@ export default function TerminalMode() {
     // being able to read its result (Doherty Threshold), and it's animation a
     // reduced-motion user has explicitly opted out of.
     terminalRef.current?.scrollTo({
-      top: terminalRef.current.scrollHeight,
+      top: activeGame ? 0 : terminalRef.current.scrollHeight,
       behavior: prefersReducedMotion ? "auto" : "smooth",
     });
   }, [entries, activeGame, prefersReducedMotion]);
@@ -362,16 +365,21 @@ export default function TerminalMode() {
   }, []);
 
   const renderHelp = useCallback((requested?: string) => {
-    const resolved = requested ? aliasMap[requested] ?? requested : undefined;
+    const resolved = requested ? (aliasMap[requested] ?? requested) : undefined;
     if (resolved && commandDefinitions[resolved]) {
       const definition = commandDefinitions[resolved];
       return (
         <div className="space-y-2">
-          <p className="font-semibold text-white">{resolved}</p>
-          <p className="text-neutral-300">{definition.description}</p>
-          <p><span className="text-neutral-500">usage:</span> <span className="text-cyan-300">{definition.usage}</span></p>
+          <p className="font-semibold text-ink">{resolved}</p>
+          <p className="text-ink">{definition.description}</p>
+          <p>
+            <span className="text-muted">usage:</span>{" "}
+            <span className="text-tech">{definition.usage}</span>
+          </p>
           {definition.aliases?.length ? (
-            <p><span className="text-neutral-500">aliases:</span> {definition.aliases.join(", ")}</p>
+            <p>
+              <span className="text-muted">aliases:</span> {definition.aliases.join(", ")}
+            </p>
           ) : null}
         </div>
       );
@@ -380,14 +388,16 @@ export default function TerminalMode() {
     return (
       <div className="space-y-4">
         <div>
-          <p className="font-semibold text-white">Command index</p>
-          <p className="text-neutral-500">Use <span className="text-cyan-300">man &lt;command&gt;</span> for details.</p>
+          <p className="font-semibold text-ink">Command index</p>
+          <p className="text-muted">
+            Use <span className="text-tech">man &lt;command&gt;</span> for details.
+          </p>
         </div>
         <div className="grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
           {Object.entries(commandDefinitions).map(([name, definition]) => (
             <div key={name} className="grid grid-cols-[76px_1fr] gap-2">
-              <span className="text-cyan-300">{name}</span>
-              <span className="text-neutral-400">{definition.description}</span>
+              <span className="text-tech">{name}</span>
+              <span className="text-muted">{definition.description}</span>
             </div>
           ))}
         </div>
@@ -395,452 +405,655 @@ export default function TerminalMode() {
     );
   }, []);
 
-  const executeCommand = useCallback((rawValue: string) => {
-    const raw = rawValue.trim();
-    if (!raw) return;
+  const executeCommand = useCallback(
+    (rawValue: string) => {
+      const raw = rawValue.trim();
+      if (!raw) return;
 
-    const tokens = tokenize(raw);
-    const requestedCommand = tokens[0]?.toLowerCase() ?? "";
-    const canonicalCommand = aliasMap[requestedCommand] ?? requestedCommand;
-    const args = tokens.slice(1);
-    const argument = args.join(" ");
-    const pathAtExecution = currentPath;
-    const query = argument.toLowerCase();
-    let output: ReactNode;
+      const tokens = tokenize(raw);
+      const requestedCommand = tokens[0]?.toLowerCase() ?? "";
+      const canonicalCommand = aliasMap[requestedCommand] ?? requestedCommand;
+      const args = tokens.slice(1);
+      const argument = args.join(" ");
+      const pathAtExecution = currentPath;
+      const query = argument.toLowerCase();
+      let output: ReactNode;
 
-    switch (canonicalCommand) {
-      case "help":
-      case "man":
-        output = renderHelp(args[0]?.toLowerCase());
-        break;
+      switch (canonicalCommand) {
+        case "help":
+        case "man":
+          output = renderHelp(args[0]?.toLowerCase());
+          break;
 
-      case "clear":
-        setEntries([]);
-        setCommand("");
-        setCommandHistory((previous) => [...previous.slice(-49), raw]);
-        setHistoryCursor(null);
-        return;
+        case "clear":
+          setEntries([]);
+          setCommand("");
+          setCommandHistory((previous) => [...previous.slice(-49), raw]);
+          setHistoryCursor(null);
+          return;
 
-      case "history":
-        output = commandHistory.length ? (
-          <ol className="space-y-1">
-            {commandHistory.map((item, index) => (
-              <li key={`${item}-${index}`}><span className="mr-3 text-neutral-600">{index + 1}</span>{item}</li>
-            ))}
-          </ol>
-        ) : <p className="text-neutral-500">No command history in this session.</p>;
-        break;
+        case "history":
+          output = commandHistory.length ? (
+            <ol className="space-y-1">
+              {commandHistory.map((item, index) => (
+                <li key={`${item}-${index}`}>
+                  <span className="mr-3 text-muted">{index + 1}</span>
+                  {item}
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="text-muted">No command history in this session.</p>
+          );
+          break;
 
-      case "pwd":
-        output = <p className="text-cyan-200">{currentPath}</p>;
-        break;
+        case "pwd":
+          output = <p className="text-tech">{currentPath}</p>;
+          break;
 
-      case "ls": {
-        const target = normalizePath(currentPath, args[0] || ".");
-        const node = virtualFileSystem[target];
-        if (!node || node.type !== "directory") {
-          output = <p className="text-red-300">ls: {args[0] || target}: No such directory</p>;
+        case "ls": {
+          const target = normalizePath(currentPath, args[0] || ".");
+          const node = virtualFileSystem[target];
+          if (!node || node.type !== "directory") {
+            output = <p className="text-negative">ls: {args[0] || target}: No such directory</p>;
+            break;
+          }
+          const items = listDirectory(target);
+          output = items.length ? (
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map(({ name, node: item }) => (
+                <div key={name} className="flex min-w-0 items-center gap-2">
+                  <span className={item.type === "directory" ? "text-tech" : "text-ink"}>
+                    {item.type === "directory" ? "drwx" : "-rw-"}
+                  </span>
+                  <span
+                    className={item.type === "directory" ? "font-semibold text-tech" : "text-ink"}
+                  >
+                    {name}
+                    {item.type === "directory" ? "/" : ""}
+                  </span>
+                  <span className="truncate text-muted">{item.description}</span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-muted">Directory is empty.</p>
+          );
           break;
         }
-        const items = listDirectory(target);
-        output = items.length ? (
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map(({ name, node: item }) => (
-              <div key={name} className="flex min-w-0 items-center gap-2">
-                <span className={item.type === "directory" ? "text-blue-300" : "text-neutral-200"}>
-                  {item.type === "directory" ? "drwx" : "-rw-"}
-                </span>
-                <span className={item.type === "directory" ? "font-semibold text-blue-300" : "text-neutral-200"}>
-                  {name}{item.type === "directory" ? "/" : ""}
-                </span>
-                <span className="truncate text-neutral-600">{item.description}</span>
+
+        case "cd": {
+          const target = normalizePath(currentPath, args[0] || "~");
+          const node = virtualFileSystem[target];
+          if (!node)
+            output = <p className="text-negative">cd: {args[0]}: No such file or directory</p>;
+          else if (node.type !== "directory")
+            output = <p className="text-negative">cd: {args[0]}: Not a directory</p>;
+          else {
+            setCurrentPath(target);
+            output = <p className="text-muted">cwd → {displayPath(target)}</p>;
+          }
+          break;
+        }
+
+        case "cat": {
+          if (!args[0]) {
+            output = <p className="text-negative">cat: missing file operand</p>;
+            break;
+          }
+          const target = normalizePath(currentPath, args[0]);
+          const node = virtualFileSystem[target];
+          if (!node) output = <p className="text-negative">cat: {args[0]}: No such file</p>;
+          else if (node.type !== "file")
+            output = <p className="text-negative">cat: {args[0]}: Is a directory</p>;
+          else
+            output = (
+              <pre className="whitespace-pre-wrap leading-relaxed text-ink">{node.content}</pre>
+            );
+          break;
+        }
+
+        case "echo":
+          output = <p className="whitespace-pre-wrap text-ink">{argument}</p>;
+          break;
+
+        case "date":
+          output = <p className="text-ink">{new Date().toString()}</p>;
+          break;
+
+        case "whoami":
+          output = visitorInfo ? (
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded border border-tech/15 bg-tech/[0.04] p-4">
+                <p className="mb-3 flex items-center gap-2 font-semibold text-tech">
+                  <Network className="h-4 w-4" /> Network identity
+                </p>
+                <dl className="grid grid-cols-[90px_1fr] gap-x-3 gap-y-1.5">
+                  <dt className="text-muted">IP</dt>
+                  <dd className="text-ink">{visitorInfo.ip}</dd>
+                  {visitorInfo.city ? (
+                    <>
+                      <dt className="text-muted">Location</dt>
+                      <dd>
+                        {[visitorInfo.city, visitorInfo.region, visitorInfo.country]
+                          .filter(Boolean)
+                          .join(", ")}
+                      </dd>
+                    </>
+                  ) : null}
+                  {visitorInfo.timezone ? (
+                    <>
+                      <dt className="text-muted">Timezone</dt>
+                      <dd>{visitorInfo.timezone}</dd>
+                    </>
+                  ) : null}
+                  {visitorInfo.isp ? (
+                    <>
+                      <dt className="text-muted">Network</dt>
+                      <dd>{visitorInfo.isp}</dd>
+                    </>
+                  ) : null}
+                </dl>
               </div>
-            ))}
-          </div>
-        ) : <p className="text-neutral-500">Directory is empty.</p>;
-        break;
-      }
-
-      case "cd": {
-        const target = normalizePath(currentPath, args[0] || "~");
-        const node = virtualFileSystem[target];
-        if (!node) output = <p className="text-red-300">cd: {args[0]}: No such file or directory</p>;
-        else if (node.type !== "directory") output = <p className="text-red-300">cd: {args[0]}: Not a directory</p>;
-        else {
-          setCurrentPath(target);
-          output = <p className="text-neutral-500">cwd → {displayPath(target)}</p>;
-        }
-        break;
-      }
-
-      case "cat": {
-        if (!args[0]) {
-          output = <p className="text-red-300">cat: missing file operand</p>;
+              <div className="rounded border border-rule bg-wash p-4">
+                <p className="mb-3 flex items-center gap-2 font-semibold text-ink">
+                  <Cpu className="h-4 w-4" /> Client context
+                </p>
+                <dl className="grid grid-cols-[90px_1fr] gap-x-3 gap-y-1.5">
+                  <dt className="text-muted">Browser</dt>
+                  <dd>{visitorInfo.browser}</dd>
+                  <dt className="text-muted">OS</dt>
+                  <dd>{visitorInfo.os}</dd>
+                  <dt className="text-muted">Device</dt>
+                  <dd>{visitorInfo.device}</dd>
+                  <dt className="text-muted">Access</dt>
+                  <dd className="text-positive">visitor</dd>
+                </dl>
+              </div>
+            </div>
+          ) : (
+            <p className="animate-pulse text-accent">Resolving visitor session…</p>
+          );
           break;
-        }
-        const target = normalizePath(currentPath, args[0]);
-        const node = virtualFileSystem[target];
-        if (!node) output = <p className="text-red-300">cat: {args[0]}: No such file</p>;
-        else if (node.type !== "file") output = <p className="text-red-300">cat: {args[0]}: Is a directory</p>;
-        else output = <pre className="whitespace-pre-wrap leading-relaxed text-neutral-300">{node.content}</pre>;
-        break;
-      }
 
-      case "echo":
-        output = <p className="whitespace-pre-wrap text-neutral-300">{argument}</p>;
-        break;
-
-      case "date":
-        output = <p className="text-neutral-300">{new Date().toString()}</p>;
-        break;
-
-      case "whoami":
-        output = visitorInfo ? (
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-cyan-400/15 bg-cyan-400/[0.04] p-4">
-              <p className="mb-3 flex items-center gap-2 font-semibold text-cyan-200"><Network className="h-4 w-4" /> Network identity</p>
-              <dl className="grid grid-cols-[90px_1fr] gap-x-3 gap-y-1.5">
-                <dt className="text-neutral-500">IP</dt><dd className="text-neutral-200">{visitorInfo.ip}</dd>
-                {visitorInfo.city ? <><dt className="text-neutral-500">Location</dt><dd>{[visitorInfo.city, visitorInfo.region, visitorInfo.country].filter(Boolean).join(", ")}</dd></> : null}
-                {visitorInfo.timezone ? <><dt className="text-neutral-500">Timezone</dt><dd>{visitorInfo.timezone}</dd></> : null}
-                {visitorInfo.isp ? <><dt className="text-neutral-500">Network</dt><dd>{visitorInfo.isp}</dd></> : null}
-              </dl>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-              <p className="mb-3 flex items-center gap-2 font-semibold text-white"><Cpu className="h-4 w-4" /> Client context</p>
-              <dl className="grid grid-cols-[90px_1fr] gap-x-3 gap-y-1.5">
-                <dt className="text-neutral-500">Browser</dt><dd>{visitorInfo.browser}</dd>
-                <dt className="text-neutral-500">OS</dt><dd>{visitorInfo.os}</dd>
-                <dt className="text-neutral-500">Device</dt><dd>{visitorInfo.device}</dd>
-                <dt className="text-neutral-500">Access</dt><dd className="text-emerald-300">visitor</dd>
-              </dl>
-            </div>
-          </div>
-        ) : <p className="animate-pulse text-amber-300">Resolving visitor session…</p>;
-        break;
-
-      case "neofetch":
-        output = (
-          <div className="grid gap-5 md:grid-cols-[180px_1fr]">
-            <pre className="hidden select-none text-cyan-300 md:block">{`       ╭────────╮
+        case "neofetch":
+          output = (
+            <div className="grid gap-5 md:grid-cols-[180px_1fr]">
+              <pre className="hidden select-none text-tech md:block">{`       ╭────────╮
        │  DD    │
        │  ▣ ▣   │
        │   ▽    │
        ╰────────╯
     engineering/os`}</pre>
-            <div className="space-y-1.5">
-              <p><span className="font-semibold text-cyan-300">devansh</span><span className="text-neutral-600">@</span><span className="font-semibold text-white">portfolio</span></p>
-              <p className="text-neutral-700">────────────────────────────</p>
-              <p><span className="text-neutral-500">Role</span>      Software Engineer</p>
-              <p><span className="text-neutral-500">Focus</span>     AI Infrastructure · Backend Systems</p>
-              <p><span className="text-neutral-500">Languages</span> Go · TypeScript · Python · Java</p>
-              <p><span className="text-neutral-500">Runtime</span>   Next.js 15 · React 19 · TypeScript</p>
-              <p><span className="text-neutral-500">Infra</span>     Kubernetes · Docker · Redis · PostgreSQL</p>
-              <p><span className="text-neutral-500">Protocols</span> MCP · OAuth 2.1 · OIDC · SSE</p>
+              <div className="space-y-1.5">
+                <p>
+                  <span className="font-semibold text-tech">devansh</span>
+                  <span className="text-muted">@</span>
+                  <span className="font-semibold text-ink">portfolio</span>
+                </p>
+                <p className="text-muted">────────────────────────────</p>
+                <p>
+                  <span className="text-muted">Role</span> Software Engineer
+                </p>
+                <p>
+                  <span className="text-muted">Focus</span> AI Infrastructure · Backend Systems
+                </p>
+                <p>
+                  <span className="text-muted">Languages</span> Go · TypeScript · Python · Java
+                </p>
+                <p>
+                  <span className="text-muted">Runtime</span> Next.js 15 · React 19 · TypeScript
+                </p>
+                <p>
+                  <span className="text-muted">Infra</span> Kubernetes · Docker · Redis · PostgreSQL
+                </p>
+                <p>
+                  <span className="text-muted">Protocols</span> MCP · OAuth 2.1 · OIDC · SSE
+                </p>
+              </div>
             </div>
-          </div>
-        );
-        break;
+          );
+          break;
 
-      case "status":
-        output = (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["console", "operational", "text-emerald-300"],
-              ["network", networkState, networkState === "online" ? "text-emerald-300" : "text-amber-300"],
-              ["session", `${Math.max(1, Math.floor((Date.now() - startedAt) / 1000))}s`, "text-cyan-300"],
-              ["commands", String(commandHistory.length + 1), "text-violet-300"],
-            ].map(([label, value, color]) => (
-              <div key={label} className="rounded-lg border border-white/10 bg-white/[0.03] p-3">
-                <p className="text-xs uppercase tracking-wider text-neutral-600">{label}</p>
-                <p className={`mt-1 font-semibold ${color}`}>{value}</p>
-              </div>
-            ))}
-          </div>
-        );
-        break;
-
-      case "skills": {
-        const filtered = skillCategories.filter((category) =>
-          !query || category.title.toLowerCase().includes(query) || category.items.some((item) => item.toLowerCase().includes(query))
-        );
-        output = filtered.length ? (
-          <div className="grid gap-3 md:grid-cols-2">
-            {filtered.map((category) => (
-              <div key={category.title} className="rounded-xl border border-white/10 bg-white/[0.025] p-4">
-                <p className="mb-3 flex items-center gap-2 font-semibold text-white"><Braces className="h-4 w-4 text-cyan-300" /> {category.title}</p>
-                <div className="flex flex-wrap gap-2">
-                  {category.items.map((item) => <span key={item} className="rounded border border-white/10 bg-black/40 px-2 py-1 text-xs text-neutral-300">{item}</span>)}
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : <p className="text-amber-300">No stack category matched “{argument}”.</p>;
-        break;
-      }
-
-      case "experience":
-        output = (
-          <div className="space-y-4">
-            {experiences.map((item) => (
-              <div key={item.company} className="border-l border-cyan-400/30 pl-4">
-                <p className="font-semibold text-white">{item.role}</p>
-                <p className="text-cyan-300">{item.company} <span className="text-neutral-600">·</span> {item.start}—{item.end}</p>
-                <p className="mt-1 max-w-3xl text-neutral-400">{item.summary}</p>
-              </div>
-            ))}
-          </div>
-        );
-        break;
-
-      case "education":
-        output = (
-          <div className="space-y-3">
-            {education.map((item) => (
-              <div key={item.degree} className="rounded-xl border border-white/10 bg-white/[0.025] p-4">
-                <p className="font-semibold text-white">{item.degree}</p>
-                <p className="text-neutral-300">{item.institution}</p>
-                <p className="text-neutral-500">{item.university} · {item.graduation}</p>
-              </div>
-            ))}
-          </div>
-        );
-        break;
-
-      case "projects": {
-        const showAll = query === "--all";
-        const filtered = projects.filter((project) =>
-          !query || showAll || [project.title, project.description, ...project.tech].join(" ").toLowerCase().includes(query)
-        );
-        const visibleProjects = !query ? filtered.slice(0, 6) : filtered;
-        output = filtered.length ? (
-          <div className="space-y-3">
-            <div className="grid gap-3 lg:grid-cols-2">
-              {visibleProjects.map((project) => (
-                <div key={project.title} className="rounded-xl border border-white/10 bg-white/[0.025] p-4">
-                  <p className="font-semibold text-white">{project.title}</p>
-                  <p className="mt-1 text-neutral-400">{project.description}</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">{project.tech.map((tech) => <span key={tech} className="text-xs text-cyan-300">#{tech.replaceAll(" ", "-").toLowerCase()}</span>)}</div>
-                  <div className="mt-3"><TerminalLink href={project.link}>open project ↗</TerminalLink></div>
+        case "status":
+          output = (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["console", "operational", "text-positive"],
+                [
+                  "network",
+                  networkState,
+                  networkState === "online" ? "text-positive" : "text-accent",
+                ],
+                [
+                  "session",
+                  `${Math.max(1, Math.floor((Date.now() - startedAt) / 1000))}s`,
+                  "text-tech",
+                ],
+                ["commands", String(commandHistory.length + 1), "text-accent"],
+              ].map(([label, value, color]) => (
+                <div key={label} className="rounded border border-rule bg-wash p-3">
+                  <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
+                  <p className={`mt-1 font-semibold ${color}`}>{value}</p>
                 </div>
               ))}
             </div>
-            {!query && filtered.length > visibleProjects.length ? (
-              <p className="text-neutral-600">Showing {visibleProjects.length} of {filtered.length}. Run <span className="text-cyan-300">projects --all</span> to inspect the full index.</p>
-            ) : null}
-          </div>
-        ) : <p className="text-amber-300">No project matched “{argument}”. Try a technology such as MCP, Go, React, or Python.</p>;
-        break;
-      }
+          );
+          break;
 
-      case "demos": {
-        const filtered = demos.filter((demo) =>
-          !query || [demo.id, demo.title, demo.category, ...demo.tech].join(" ").toLowerCase().includes(query)
-        );
-        output = filtered.length ? (
-          <div className="grid gap-3 lg:grid-cols-2">
-            {filtered.map((demo) => (
-              <div key={demo.id} className="rounded-xl border border-white/10 bg-white/[0.025] p-4">
-                <div className="flex items-center justify-between gap-3"><p className="font-semibold text-white">{demo.title}</p><span className="text-xs text-violet-300">{demo.category}</span></div>
-                <p className="mt-1 text-neutral-400">{demo.description}</p>
-                <div className="mt-3"><TerminalLink href={demo.path}>launch demo ↗</TerminalLink></div>
+        case "skills": {
+          const filtered = skillCategories.filter(
+            (category) =>
+              !query ||
+              category.title.toLowerCase().includes(query) ||
+              category.items.some((item) => item.toLowerCase().includes(query)),
+          );
+          output = filtered.length ? (
+            <div className="grid gap-3 md:grid-cols-2">
+              {filtered.map((category) => (
+                <div key={category.title} className="rounded border border-rule bg-wash p-4">
+                  <p className="mb-3 flex items-center gap-2 font-semibold text-ink">
+                    <Braces className="h-4 w-4 text-tech" /> {category.title}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {category.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded border border-rule bg-paper px-2 py-1 text-xs text-ink"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-accent">No stack category matched “{argument}”.</p>
+          );
+          break;
+        }
+
+        case "experience":
+          output = (
+            <div className="space-y-4">
+              {experiences.map((item) => (
+                <div key={item.company} className="border-l border-tech/30 pl-4">
+                  <p className="font-semibold text-ink">{item.role}</p>
+                  <p className="text-tech">
+                    {item.company} <span className="text-muted">·</span> {item.start}—{item.end}
+                  </p>
+                  <p className="mt-1 max-w-3xl text-muted">{item.summary}</p>
+                </div>
+              ))}
+            </div>
+          );
+          break;
+
+        case "education":
+          output = (
+            <div className="space-y-3">
+              {education.map((item) => (
+                <div key={item.degree} className="rounded border border-rule bg-wash p-4">
+                  <p className="font-semibold text-ink">{item.degree}</p>
+                  <p className="text-ink">{item.institution}</p>
+                  <p className="text-muted">
+                    {item.university} · {item.graduation}
+                  </p>
+                </div>
+              ))}
+            </div>
+          );
+          break;
+
+        case "projects": {
+          const showAll = query === "--all";
+          const filtered = projects.filter(
+            (project) =>
+              !query ||
+              showAll ||
+              [project.title, project.description, ...project.tech]
+                .join(" ")
+                .toLowerCase()
+                .includes(query),
+          );
+          const visibleProjects = !query ? filtered.slice(0, 6) : filtered;
+          output = filtered.length ? (
+            <div className="space-y-3">
+              <div className="grid gap-3 lg:grid-cols-2">
+                {visibleProjects.map((project) => (
+                  <div key={project.title} className="rounded border border-rule bg-wash p-4">
+                    <p className="font-semibold text-ink">{project.title}</p>
+                    <p className="mt-1 text-muted">{project.description}</p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {project.tech.map((tech) => (
+                        <span key={tech} className="text-xs text-tech">
+                          #{tech.replaceAll(" ", "-").toLowerCase()}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-3">
+                      <TerminalLink href={project.link}>open project ↗</TerminalLink>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        ) : <p className="text-amber-300">No demo matched “{argument}”.</p>;
-        break;
+              {!query && filtered.length > visibleProjects.length ? (
+                <p className="text-muted">
+                  Showing {visibleProjects.length} of {filtered.length}. Run{" "}
+                  <span className="text-tech">projects --all</span> to inspect the full index.
+                </p>
+              ) : null}
+            </div>
+          ) : (
+            <p className="text-accent">
+              No project matched “{argument}”. Try a technology such as MCP, Go, React, or Python.
+            </p>
+          );
+          break;
+        }
+
+        case "demos": {
+          const filtered = demos.filter(
+            (demo) =>
+              !query ||
+              [demo.id, demo.title, demo.category, ...demo.tech]
+                .join(" ")
+                .toLowerCase()
+                .includes(query),
+          );
+          output = filtered.length ? (
+            <div className="grid gap-3 lg:grid-cols-2">
+              {filtered.map((demo) => (
+                <div key={demo.id} className="rounded border border-rule bg-wash p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="font-semibold text-ink">{demo.title}</p>
+                    <span className="text-xs text-accent">{demo.category}</span>
+                  </div>
+                  <p className="mt-1 text-muted">{demo.description}</p>
+                  <div className="mt-3">
+                    <TerminalLink href={demo.path}>launch demo ↗</TerminalLink>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-accent">No demo matched “{argument}”.</p>
+          );
+          break;
+        }
+
+        case "logs":
+          output = (
+            <div className="space-y-3">
+              {timeline.map((entry) => (
+                <div
+                  key={entry.id}
+                  className="grid gap-1 border-l border-accent/30 pl-4 sm:grid-cols-[64px_1fr]"
+                >
+                  <span className="text-accent">{entry.timestamp}</span>
+                  <div>
+                    <p className="font-semibold text-ink">{entry.title}</p>
+                    <p className="text-muted">{entry.body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          );
+          break;
+
+        case "blog":
+          output = (
+            <p>
+              Engineering notes, system-design writeups, and project deep dives:{" "}
+              <TerminalLink href="/blog">open /blog ↗</TerminalLink>
+            </p>
+          );
+          break;
+
+        case "contact":
+          output = (
+            <div className="space-y-2">
+              <p>
+                <span className="inline-block w-24 text-muted">Email</span>
+                <TerminalLink href={`mailto:${SITE.email}`}>{SITE.email}</TerminalLink>
+              </p>
+              <p>
+                <span className="inline-block w-24 text-muted">GitHub</span>
+                <TerminalLink href={SITE.github}>{SITE.githubHandle}</TerminalLink>
+              </p>
+              <p>
+                <span className="inline-block w-24 text-muted">LinkedIn</span>
+                <TerminalLink href={SITE.linkedin}>{SITE.linkedinHandle}</TerminalLink>
+              </p>
+            </div>
+          );
+          break;
+
+        case "resume":
+          output = (
+            <p>
+              <TerminalLink href={SITE.resumeUrl}>open public resume ↗</TerminalLink>
+            </p>
+          );
+          break;
+
+        case "open": {
+          const target = argument.toLowerCase();
+          const project = projects.find((item) => item.title.toLowerCase().includes(target));
+          const demoId = target.startsWith("demo:") ? target.slice(5) : target;
+          const demo = demos.find(
+            (item) => item.id === demoId || item.title.toLowerCase().includes(demoId),
+          );
+          if (!target)
+            output = (
+              <p className="text-negative">
+                open: missing target. Try `open blog`, `open resume`, or `open demo:rate-limiter`.
+              </p>
+            );
+          else if (target === "blog")
+            output = <TerminalLink href="/blog">resolved → /blog ↗</TerminalLink>;
+          else if (target === "resume")
+            output = <TerminalLink href={SITE.resumeUrl}>resolved → resume ↗</TerminalLink>;
+          else if (demo)
+            output = <TerminalLink href={demo.path}>resolved → {demo.title} ↗</TerminalLink>;
+          else if (project)
+            output = <TerminalLink href={project.link}>resolved → {project.title} ↗</TerminalLink>;
+          else output = <p className="text-accent">open: could not resolve “{argument}”.</p>;
+          break;
+        }
+
+        case "curl":
+          if (argument === "/health")
+            output = (
+              <JsonOutput
+                value={{
+                  status: "ok",
+                  service: "engineering-console",
+                  version: "2.0.0",
+                  network: networkState,
+                }}
+              />
+            );
+          else if (argument === "/api/profile")
+            output = (
+              <JsonOutput
+                value={{
+                  name: "Devansh Dubey",
+                  role: "Software Engineer",
+                  focus: ["AI infrastructure", "backend systems", "developer tooling"],
+                }}
+              />
+            );
+          else if (argument === "/api/stack")
+            output = (
+              <JsonOutput
+                value={Object.fromEntries(
+                  skillCategories.map((category) => [category.title, category.items]),
+                )}
+              />
+            );
+          else
+            output = (
+              <p className="text-negative">
+                curl: endpoint not found. Available: /health, /api/profile, /api/stack
+              </p>
+            );
+          break;
+
+        case "game":
+          if (argument === "2048" || argument === "tetris") {
+            output = (
+              <p className="text-positive">
+                Launching {argument}. Press Q or Escape to return to the console.
+              </p>
+            );
+            setActiveGame(argument);
+          } else
+            output = <p className="text-accent">Available games: `game 2048`, `game tetris`</p>;
+          break;
+
+        default:
+          output = (
+            <p className="text-negative">
+              zsh: command not found: {requestedCommand}. Run{" "}
+              <span className="text-tech">help</span> to inspect the command index.
+            </p>
+          );
       }
 
-      case "logs":
-        output = (
-          <div className="space-y-3">
-            {timeline.map((entry) => (
-              <div key={entry.id} className="grid gap-1 border-l border-violet-400/30 pl-4 sm:grid-cols-[64px_1fr]">
-                <span className="text-violet-300">{entry.timestamp}</span>
-                <div><p className="font-semibold text-white">{entry.title}</p><p className="text-neutral-400">{entry.body}</p></div>
-              </div>
-            ))}
-          </div>
-        );
-        break;
+      addEntry(raw, pathAtExecution, output);
+      setCommandHistory((previous) => [...previous.slice(-49), raw]);
+      setHistoryCursor(null);
+      setCommand("");
+    },
+    [addEntry, commandHistory, currentPath, networkState, renderHelp, startedAt, visitorInfo],
+  );
 
-      case "blog":
-        output = <p>Engineering notes, system-design writeups, and project deep dives: <TerminalLink href="/blog">open /blog ↗</TerminalLink></p>;
-        break;
+  const exitGame = useCallback(() => {
+    setActiveGame(null);
+    inputRef.current?.focus();
+  }, []);
 
-      case "contact":
-        output = (
-          <div className="space-y-2">
-            <p><span className="inline-block w-24 text-neutral-500">Email</span><TerminalLink href={`mailto:${SITE.email}`}>{SITE.email}</TerminalLink></p>
-            <p><span className="inline-block w-24 text-neutral-500">GitHub</span><TerminalLink href={SITE.github}>{SITE.githubHandle}</TerminalLink></p>
-            <p><span className="inline-block w-24 text-neutral-500">LinkedIn</span><TerminalLink href={SITE.linkedin}>{SITE.linkedinHandle}</TerminalLink></p>
-          </div>
-        );
-        break;
-
-      case "resume":
-        output = <p><TerminalLink href={SITE.resumeUrl}>open public resume ↗</TerminalLink></p>;
-        break;
-
-      case "open": {
-        const target = argument.toLowerCase();
-        const project = projects.find((item) => item.title.toLowerCase().includes(target));
-        const demoId = target.startsWith("demo:") ? target.slice(5) : target;
-        const demo = demos.find((item) => item.id === demoId || item.title.toLowerCase().includes(demoId));
-        if (!target) output = <p className="text-red-300">open: missing target. Try `open blog`, `open resume`, or `open demo:rate-limiter`.</p>;
-        else if (target === "blog") output = <TerminalLink href="/blog">resolved → /blog ↗</TerminalLink>;
-        else if (target === "resume") output = <TerminalLink href={SITE.resumeUrl}>resolved → resume ↗</TerminalLink>;
-        else if (demo) output = <TerminalLink href={demo.path}>resolved → {demo.title} ↗</TerminalLink>;
-        else if (project) output = <TerminalLink href={project.link}>resolved → {project.title} ↗</TerminalLink>;
-        else output = <p className="text-amber-300">open: could not resolve “{argument}”.</p>;
-        break;
-      }
-
-      case "curl":
-        if (argument === "/health") output = <JsonOutput value={{ status: "ok", service: "engineering-console", version: "2.0.0", network: networkState }} />;
-        else if (argument === "/api/profile") output = <JsonOutput value={{ name: "Devansh Dubey", role: "Software Engineer", focus: ["AI infrastructure", "backend systems", "developer tooling"] }} />;
-        else if (argument === "/api/stack") output = <JsonOutput value={Object.fromEntries(skillCategories.map((category) => [category.title, category.items]))} />;
-        else output = <p className="text-red-300">curl: endpoint not found. Available: /health, /api/profile, /api/stack</p>;
-        break;
-
-      case "game":
-        if (argument === "2048" || argument === "tetris") {
-          output = <p className="text-emerald-300">Launching {argument}. Press Q or Escape to return to the console.</p>;
-          setActiveGame(argument);
-        } else output = <p className="text-amber-300">Available games: `game 2048`, `game tetris`</p>;
-        break;
-
-      default:
-        output = <p className="text-red-300">zsh: command not found: {requestedCommand}. Run <span className="text-cyan-300">help</span> to inspect the command index.</p>;
-    }
-
-    addEntry(raw, pathAtExecution, output);
-    setCommandHistory((previous) => [...previous.slice(-49), raw]);
-    setHistoryCursor(null);
-    setCommand("");
-  }, [addEntry, commandHistory, currentPath, networkState, renderHelp, startedAt, visitorInfo]);
-
-  const handleSubmit = useCallback((event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    executeCommand(command);
-  }, [command, executeCommand]);
-
-  const handleKeyDown = useCallback((event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "ArrowUp") {
+  const handleSubmit = useCallback(
+    (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
-      if (!commandHistory.length) return;
-      const next = historyCursor === null ? commandHistory.length - 1 : Math.max(0, historyCursor - 1);
-      setHistoryCursor(next);
-      setCommand(commandHistory[next]);
-      return;
-    }
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      if (historyCursor === null) return;
-      const next = historyCursor + 1;
-      if (next >= commandHistory.length) {
-        setHistoryCursor(null);
-        setCommand("");
-      } else {
+      executeCommand(command);
+    },
+    [command, executeCommand],
+  );
+
+  const handleKeyDown = useCallback(
+    (event: React.KeyboardEvent<HTMLInputElement>) => {
+      if (event.key === "ArrowUp") {
+        event.preventDefault();
+        if (!commandHistory.length) return;
+        const next =
+          historyCursor === null ? commandHistory.length - 1 : Math.max(0, historyCursor - 1);
         setHistoryCursor(next);
         setCommand(commandHistory[next]);
+        return;
       }
-      return;
-    }
-    if (event.key === "Tab") {
-      event.preventDefault();
-      const tokens = tokenize(command);
-      if (tokens.length <= 1) {
-        const partial = tokens[0]?.toLowerCase() ?? "";
-        const matches = commandNames.filter((name) => name.startsWith(partial));
-        if (matches.length === 1) setCommand(`${matches[0]} `);
-        else if (matches.length > 1) addEntry(command || "<tab>", currentPath, <p className="text-cyan-300">{matches.join("  ")}</p>);
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        if (historyCursor === null) return;
+        const next = historyCursor + 1;
+        if (next >= commandHistory.length) {
+          setHistoryCursor(null);
+          setCommand("");
+        } else {
+          setHistoryCursor(next);
+          setCommand(commandHistory[next]);
+        }
+        return;
       }
-      return;
-    }
-    if (event.key.toLowerCase() === "l" && event.ctrlKey) {
-      event.preventDefault();
-      setEntries([]);
-      return;
-    }
-    if (event.key.toLowerCase() === "c" && event.ctrlKey) {
-      event.preventDefault();
-      if (command) addEntry(command, currentPath, <p className="text-neutral-600">^C</p>);
-      setCommand("");
-    }
-  }, [addEntry, command, commandHistory, currentPath, historyCursor]);
+      if (event.key === "Tab" && !event.shiftKey && command && !/\s/.test(command)) {
+        const tokens = tokenize(command);
+        if (tokens.length <= 1) {
+          const partial = tokens[0]?.toLowerCase() ?? "";
+          const matches = commandNames.filter((name) => name.startsWith(partial));
+          if (!matches.length) return;
+          event.preventDefault();
+          if (matches.length === 1) setCommand(`${matches[0]} `);
+          else if (matches.length > 1)
+            addEntry(
+              command || "<tab>",
+              currentPath,
+              <p className="text-tech">{matches.join("  ")}</p>,
+            );
+        }
+        return;
+      }
+      if (event.key.toLowerCase() === "l" && event.ctrlKey) {
+        event.preventDefault();
+        setEntries([]);
+        return;
+      }
+      if (event.key.toLowerCase() === "c" && event.ctrlKey) {
+        event.preventDefault();
+        if (command) addEntry(command, currentPath, <p className="text-muted">^C</p>);
+        setCommand("");
+      }
+    },
+    [addEntry, command, commandHistory, currentPath, historyCursor],
+  );
 
-  const networkColor = networkState === "online" ? "text-emerald-300" : networkState === "limited" ? "text-amber-300" : "text-neutral-500";
-  const prompt = useMemo(() => (
-    <span className="whitespace-nowrap">
-      <span className="font-semibold text-emerald-300">devansh</span>
-      <span className="text-neutral-600">@</span>
-      <span className="font-semibold text-cyan-300">portfolio</span>
-      <span className="mx-1 text-neutral-700">:</span>
-      <span className="text-violet-300">{compactPath}</span>
-      <ChevronRight className="ml-1 inline h-3.5 w-3.5 text-cyan-300" />
-    </span>
-  ), [compactPath]);
+  const networkColor =
+    networkState === "online"
+      ? "text-positive"
+      : networkState === "limited"
+        ? "text-accent"
+        : "text-muted";
+  const prompt = useMemo(
+    () => (
+      <span className="whitespace-nowrap">
+        <span className="font-semibold text-positive">devansh</span>
+        <span className="text-muted">@</span>
+        <span className="font-semibold text-tech">portfolio</span>
+        <span className="mx-1 text-muted">:</span>
+        <span className="text-accent">{compactPath}</span>
+        <ChevronRight className="ml-1 inline h-3.5 w-3.5 text-tech" />
+      </span>
+    ),
+    [compactPath],
+  );
 
   return (
-    <div className="relative flex min-h-[calc(100vh-4rem)] flex-col overflow-hidden bg-[#050505] font-mono text-sm text-neutral-300">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.07),transparent_34%),radial-gradient(circle_at_bottom_left,rgba(139,92,246,0.06),transparent_32%)]" />
-
-      <header className="relative z-10 border-b border-white/10 bg-black/70 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="flex gap-1.5" aria-hidden="true">
-              <Circle className="h-3 w-3 fill-red-400 text-red-400" />
-              <Circle className="h-3 w-3 fill-amber-300 text-amber-300" />
-              <Circle className="h-3 w-3 fill-emerald-400 text-emerald-400" />
-            </div>
-            <div className="h-4 w-px bg-white/10" />
-            <TerminalIcon className="h-4 w-4 text-cyan-300" />
-            <span className="truncate text-xs text-neutral-300">devansh — engineering-console — zsh</span>
-          </div>
-          <div className="hidden items-center gap-4 text-[11px] sm:flex">
-            <span className="flex items-center gap-1.5 text-neutral-500"><ShieldCheck className="h-3.5 w-3.5 text-emerald-300" /> public-safe</span>
-            <span className={`flex items-center gap-1.5 ${networkColor}`}><Network className="h-3.5 w-3.5" /> {networkState}</span>
-          </div>
-        </div>
+    <div className="frame flex h-[calc(100dvh-var(--nav-height))] min-h-[28rem] flex-col font-mono text-sm">
+      <header className="flex items-center justify-between gap-3 border-b border-rule py-4">
+        <h1 className="flex items-center gap-2 text-base font-medium">
+          <TerminalIcon aria-hidden className="h-5 w-5 text-tech" /> Terminal
+        </h1>
+        <span className={`flex items-center gap-1.5 text-xs ${networkColor}`}>
+          <Network aria-hidden className="h-4 w-4" /> {networkState}
+        </span>
       </header>
-
-      <main
+      <div
         ref={terminalRef}
         role="log"
         aria-live="polite"
-        onClick={() => inputRef.current?.focus()}
-        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 cursor-text flex-col overflow-y-auto px-4 py-6"
+        onClick={(event) => {
+          if (
+            !(event.target as Element).closest("a,button") &&
+            !activeGame &&
+            !window.getSelection()?.toString()
+          )
+            inputRef.current?.focus();
+        }}
+        className="min-h-0 flex-1 cursor-text overflow-y-auto py-6 [overflow-wrap:anywhere]"
       >
         {!entries.length && !activeGame ? (
           <section className="mb-8 space-y-5">
-            <div className="space-y-1 text-xs text-neutral-600">
-              <p>[boot] loading portfolio kernel 2.0.0</p>
-              <p>[ok] command registry mounted</p>
-              <p>[ok] virtual filesystem mounted at ~/</p>
-              <p className={networkColor}>[{networkState === "resolving" ? ".." : "ok"}] network context {networkState}</p>
+            <div className="max-w-xl">
+              <p className="mb-3 text-tech">devansh@portfolio:~</p>
+              <p className="leading-relaxed">
+                Type <strong>help</strong> for commands, <strong>ls</strong> to browse files or{" "}
+                <strong>demos</strong> to see the experiments. Try <strong>game 2048</strong> for a
+                break.
+              </p>
             </div>
-
-            <div className="max-w-4xl rounded-2xl border border-cyan-400/15 bg-cyan-400/[0.035] p-5 shadow-2xl shadow-cyan-950/20">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.3em] text-cyan-400/70">Engineering console</p>
-                  <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Devansh Dubey</h1>
-                  <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-neutral-400">
-                    Explore backend systems, AI infrastructure, interactive labs, and technical writing through a developer-first command interface.
-                  </p>
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-xs sm:w-64">
-                  <div className="rounded-lg border border-white/10 bg-black/30 p-3"><Server className="mb-2 h-4 w-4 text-cyan-300" /><span className="text-neutral-500">Backend</span></div>
-                  <div className="rounded-lg border border-white/10 bg-black/30 p-3"><Network className="mb-2 h-4 w-4 text-violet-300" /><span className="text-neutral-500">Protocols</span></div>
-                  <div className="rounded-lg border border-white/10 bg-black/30 p-3"><Database className="mb-2 h-4 w-4 text-emerald-300" /><span className="text-neutral-500">Data</span></div>
-                  <div className="rounded-lg border border-white/10 bg-black/30 p-3"><Cpu className="mb-2 h-4 w-4 text-amber-300" /><span className="text-neutral-500">Systems</span></div>
-                </div>
-              </div>
-            </div>
-
             <div>
-              <p className="mb-2 text-xs text-neutral-600">Suggested commands</p>
+              <p className="mb-2 text-xs text-muted">Suggested commands</p>
               <div className="flex flex-wrap gap-2">
                 {suggestions.map((suggestion) => (
                   <button
@@ -850,7 +1063,7 @@ export default function TerminalMode() {
                       event.stopPropagation();
                       executeCommand(suggestion);
                     }}
-                    className="rounded-md border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-neutral-400 transition hover:border-cyan-400/30 hover:bg-cyan-400/[0.06] hover:text-cyan-200"
+                    className="rounded-md border border-rule bg-wash min-h-11 px-3 py-1.5 text-sm text-muted transition hover:border-tech/30 hover:bg-tech/[0.06] hover:text-tech"
                   >
                     {suggestion}
                   </button>
@@ -861,8 +1074,15 @@ export default function TerminalMode() {
         ) : null}
 
         {activeGame ? (
-          <div className="mb-6 rounded-xl border border-white/10 bg-black/60 p-4">
-            {activeGame === "2048" ? <Terminal2048 onExit={() => setActiveGame(null)} /> : <TerminalTetris onExit={() => setActiveGame(null)} />}
+          <div className="mb-6 overflow-auto rounded bg-[#12171c] p-4 text-neutral-200 [overflow-wrap:normal]">
+            <button type="button" onClick={exitGame} className="mb-2 min-h-11 px-3 underline">
+              Exit game
+            </button>
+            {activeGame === "2048" ? (
+              <Terminal2048 onExit={exitGame} />
+            ) : (
+              <TerminalTetris onExit={exitGame} />
+            )}
           </div>
         ) : null}
 
@@ -870,19 +1090,27 @@ export default function TerminalMode() {
           {entries.map((entry) => (
             <article key={entry.id} className="space-y-2">
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="font-semibold text-emerald-300">devansh</span><span className="text-neutral-700">@</span><span className="font-semibold text-cyan-300">portfolio</span><span className="text-neutral-700">:</span><span className="text-violet-300">{displayPath(entry.path)}</span><ChevronRight className="h-3.5 w-3.5 text-cyan-300" /><span className="text-neutral-200">{entry.command}</span>
+                <span className="font-semibold text-positive">devansh</span>
+                <span className="text-muted">@</span>
+                <span className="font-semibold text-tech">portfolio</span>
+                <span className="text-muted">:</span>
+                <span className="text-accent">{displayPath(entry.path)}</span>
+                <ChevronRight className="h-3.5 w-3.5 text-tech" />
+                <span className="text-ink">{entry.command}</span>
               </div>
-              <div className="pl-0 text-xs leading-relaxed text-neutral-300 sm:pl-4">{entry.output}</div>
+              <div className="pl-0 text-xs leading-relaxed text-ink sm:pl-4">{entry.output}</div>
             </article>
           ))}
         </div>
-      </main>
+      </div>
 
-      <form onSubmit={handleSubmit} className="relative z-10 border-t border-white/10 bg-black/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3">
+      <form onSubmit={handleSubmit} className="border-t border-rule">
+        <div className="flex items-center gap-2 py-2">
           <div className="hidden text-xs sm:block">{prompt}</div>
-          <ChevronRight className="h-4 w-4 shrink-0 text-cyan-300 sm:hidden" />
-          <label htmlFor="terminal-command" className="sr-only">Terminal command</label>
+          <ChevronRight className="h-4 w-4 shrink-0 text-tech sm:hidden" />
+          <label htmlFor="terminal-command" className="sr-only">
+            Terminal command
+          </label>
           <input
             id="terminal-command"
             ref={inputRef}
@@ -892,29 +1120,37 @@ export default function TerminalMode() {
               setHistoryCursor(null);
             }}
             onKeyDown={handleKeyDown}
-            className="min-w-0 flex-1 bg-transparent text-sm text-neutral-100 caret-cyan-300 outline-none placeholder:text-neutral-700"
+            className="min-w-0 flex-1 bg-transparent text-base text-ink caret-tech focus-visible:outline-tech placeholder:text-muted"
             placeholder="Type a command…"
             autoComplete="off"
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
           />
-          <span className="hidden text-[10px] text-neutral-700 md:block">TAB complete · ↑↓ history · CTRL+L clear</span>
+          <span className="hidden text-xs text-muted md:block">
+            TAB complete · ↑↓ history · CTRL+L clear
+          </span>
           <button
             type="submit"
             aria-label="Run command"
             disabled={!command.trim()}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-cyan-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/10 disabled:cursor-not-allowed disabled:opacity-30"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-rule bg-wash text-tech transition hover:border-tech/30 hover:bg-tech/10 disabled:cursor-not-allowed disabled:opacity-30"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </form>
 
-      <footer className="relative z-10 border-t border-white/[0.06] bg-[#070707]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 text-[10px] uppercase tracking-wider text-neutral-600">
-          <div className="flex items-center gap-4"><span className="text-cyan-500/70">portfolio/main</span><span>{compactPath}</span></div>
-          <div className="flex items-center gap-4"><span>{entries.length} outputs</span><span className={networkColor}>{networkState}</span></div>
+      <footer className="hidden border-t border-rule sm:block bg-wash">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-1.5 text-xs text-muted">
+          <div className="flex items-center gap-4">
+            <span className="text-tech">portfolio/main</span>
+            <span>{compactPath}</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <span>{entries.length} outputs</span>
+            <span className={networkColor}>{networkState}</span>
+          </div>
         </div>
       </footer>
     </div>

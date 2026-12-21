@@ -17,6 +17,8 @@ const eslintConfig = [
       ".next/**",
       "out/**",
       "build/**",
+      // Emscripten generates the browser loaders alongside the compiled binaries.
+      "public/wasm/*.js",
       "next-env.d.ts",
     ],
   },

@@ -11,7 +11,7 @@ import type { ComputeBackend } from "@/lib/wasm/loader";
 const UlamScene = dynamic(
   () => import("./components/UlamScene"),
   { ssr: false, loading: () => (
-    <div className="w-full h-[560px] rounded-lg border border-white/10 bg-[#05070d] flex items-center justify-center text-neutral-500 text-sm">
+    <div className="w-full h-[560px] rounded border border-rule bg-[#05070d] flex items-center justify-center text-muted text-sm">
       Loading 3D scene…
     </div>
   )}
@@ -61,21 +61,22 @@ export default function UlamSpiralPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="lab bg-paper text-ink">
       <DemoHeader
         title="3D Ulam Spiral"
         description="Watch primes arrange themselves in 3D"
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-6 grid lg:grid-cols-[340px_1fr] gap-6">
-        <aside className="space-y-4">
-          <div className="rounded-lg border border-white/10 bg-white/5 overflow-hidden">
-            <div className="grid grid-cols-3 border-b border-white/10">
+      <div className="mx-auto max-w-6xl px-4 py-6 grid lg:grid-cols-[340px_1fr] gap-6">
+        <aside className="min-w-0 space-y-4">
+          <div className="rounded border border-rule bg-wash overflow-hidden">
+            <div className="grid grid-cols-3 border-b border-rule">
               {STYLES.map(({ id, label, icon: Icon }) => {
                 const active = style === id;
                 return (
                   <button
                     key={id}
+                    aria-pressed={active}
                     type="button"
                     onClick={() => {
                       setStyle(id);
@@ -83,8 +84,8 @@ export default function UlamSpiralPage() {
                     }}
                     className={`flex flex-col items-center gap-1 px-2 py-3 text-xs transition-colors ${
                       active
-                        ? "bg-cyan-400/10 text-cyan-300 border-b-2 border-cyan-400"
-                        : "text-neutral-400 hover:text-white hover:bg-white/5"
+                        ? "bg-tech/10 text-tech border-b-2 border-tech"
+                        : "text-muted hover:text-ink hover:bg-wash"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -93,16 +94,16 @@ export default function UlamSpiralPage() {
                 );
               })}
             </div>
-            <div className="p-4 text-xs text-neutral-400">
+            <div className="p-4 text-xs text-muted">
               {STYLES.find((s) => s.id === style)?.blurb}
             </div>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-white/5 p-4 space-y-4">
+          <div className="rounded border border-rule bg-wash p-4 space-y-4">
             <div>
-              <div className="flex justify-between text-xs text-neutral-400 mb-1">
+              <div className="flex justify-between text-xs text-muted mb-1">
                 <label htmlFor="ulam-count">Numbers (N)</label>
-                <span className="text-white tabular-nums">{count.toLocaleString()}</span>
+                <span className="text-ink tabular-nums">{count.toLocaleString()}</span>
               </div>
               <input
                 id="ulam-count"
@@ -115,13 +116,13 @@ export default function UlamSpiralPage() {
                   setCount(Number(e.target.value));
                   setReplaySignal((n) => n + 1);
                 }}
-                className="w-full py-2 accent-cyan-400"
+                className="w-full py-2 accent-tech"
               />
             </div>
             <div>
-              <div className="flex justify-between text-xs text-neutral-400 mb-1">
+              <div className="flex justify-between text-xs text-muted mb-1">
                 <label htmlFor="ulam-speed">Build speed</label>
-                <span className="text-white tabular-nums">{speed.toFixed(2)}×</span>
+                <span className="text-ink tabular-nums">{speed.toFixed(2)}×</span>
               </div>
               <input
                 id="ulam-speed"
@@ -131,14 +132,14 @@ export default function UlamSpiralPage() {
                 step={0.05}
                 value={speed}
                 onChange={(e) => setSpeed(Number(e.target.value))}
-                className="w-full py-2 accent-cyan-400"
+                className="w-full py-2 accent-tech"
               />
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={replay}
-                className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-3 py-2 text-xs text-neutral-200 hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-rule bg-wash px-3 py-2 text-xs text-ink hover:bg-ink/15 transition-colors"
               >
                 {buildup ? (
                   <Pause className="h-3.5 w-3.5" />
@@ -150,7 +151,7 @@ export default function UlamSpiralPage() {
               <button
                 type="button"
                 onClick={showAll}
-                className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-3 py-2 text-xs text-neutral-200 hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-rule bg-wash px-3 py-2 text-xs text-ink hover:bg-ink/15 transition-colors"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Show all
@@ -158,14 +159,15 @@ export default function UlamSpiralPage() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-white/5 overflow-hidden">
-            <div className="grid grid-cols-2 border-b border-white/10">
+          <div className="rounded border border-rule bg-wash overflow-hidden">
+            <div className="grid grid-cols-2 border-b border-rule">
               {(["wasm", "js"] as const).map((b) => {
                 const active = backend === b;
                 const Icon = b === "wasm" ? Cpu : Code2;
                 return (
                   <button
                     key={b}
+                    aria-pressed={backend === b}
                     type="button"
                     onClick={() => {
                       setBackend(b);
@@ -173,8 +175,8 @@ export default function UlamSpiralPage() {
                     }}
                     className={`flex items-center justify-center gap-2 px-2 py-3 text-xs transition-colors ${
                       active
-                        ? "bg-cyan-400/10 text-cyan-300 border-b-2 border-cyan-400"
-                        : "text-neutral-400 hover:text-white hover:bg-white/5"
+                        ? "bg-tech/10 text-tech border-b-2 border-tech"
+                        : "text-muted hover:text-ink hover:bg-wash"
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -185,51 +187,51 @@ export default function UlamSpiralPage() {
             </div>
             <div className="p-4 space-y-2 text-xs">
               <div className="flex justify-between">
-                <span className="text-neutral-400">Active backend</span>
-                <span className="text-white tabular-nums">
+                <span className="text-muted">Active backend</span>
+                <span className="text-ink tabular-nums">
                   {timing?.backend === "wasm" ? "WASM" : timing?.backend === "js" ? "JS" : "…"}
                   {backend === "wasm" && timing?.backend === "js" && (
-                    <span className="text-amber-400 ml-1">(fallback)</span>
+                    <span className="text-accent ml-1">(fallback)</span>
                   )}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-400">Sieve</span>
-                <span className="text-white tabular-nums">
+                <span className="text-muted">Sieve</span>
+                <span className="text-ink tabular-nums">
                   {timing ? `${timing.sieveMs.toFixed(2)} ms` : "—"}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-400">Spiral coords</span>
-                <span className="text-white tabular-nums">
+                <span className="text-muted">Spiral coords</span>
+                <span className="text-ink tabular-nums">
                   {timing ? `${timing.spiralMs.toFixed(2)} ms` : "—"}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-400">Primes ≤ N</span>
-                <span className="text-cyan-300 tabular-nums">
+                <span className="text-muted">Primes ≤ N</span>
+                <span className="text-tech tabular-nums">
                   {timing ? timing.primeCount.toLocaleString() : "—"}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-white/5 p-4 space-y-2 text-xs">
+          <div className="rounded border border-rule bg-wash p-4 space-y-2 text-xs">
             <div className="flex justify-between">
-              <span className="text-neutral-400">Revealed</span>
-              <span className="text-white tabular-nums">
+              <span className="text-muted">Revealed</span>
+              <span className="text-ink tabular-nums">
                 {revealed.toLocaleString()} / {count.toLocaleString()}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-neutral-400">Primes shown</span>
-              <span className="text-cyan-300 tabular-nums">
+              <span className="text-muted">Primes shown</span>
+              <span className="text-tech tabular-nums">
                 {primesShown.toLocaleString()}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-neutral-400">Prime density</span>
-              <span className="text-white tabular-nums">
+              <span className="text-muted">Prime density</span>
+              <span className="text-ink tabular-nums">
                 {revealed > 0
                   ? `${((primesShown / revealed) * 100).toFixed(1)}%`
                   : "—"}
@@ -237,8 +239,8 @@ export default function UlamSpiralPage() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-xs text-neutral-400 space-y-2">
-            <p className="text-neutral-300 font-medium">What you&apos;re seeing</p>
+          <div className="rounded border border-rule bg-wash p-4 text-xs text-muted space-y-2">
+            <p className="text-ink font-medium">What you&apos;re seeing</p>
             <p>
               Each integer from 1 to N is placed along the spiral. Primes pop up
               as glowing cyan markers; composites stay flat as dim tiles.
@@ -249,7 +251,7 @@ export default function UlamSpiralPage() {
           </div>
         </aside>
 
-        <main>
+        <div className="min-w-0">
           <UlamScene
             style={style}
             count={count}
@@ -260,7 +262,7 @@ export default function UlamSpiralPage() {
             onProgress={onProgress}
             onTiming={onTiming}
           />
-        </main>
+        </div>
       </div>
     </div>
   );

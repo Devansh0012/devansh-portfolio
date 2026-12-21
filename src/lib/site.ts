@@ -24,3 +24,11 @@ export const mailto = (subject?: string) =>
   subject
     ? `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`
     : `mailto:${SITE.email}`;
+
+export const navigation = [
+  { label: "Experience", href: "/recruiter" },
+  { label: "Writing", href: "/blog" },
+  { label: "Demos", href: "/demos" },
+  { label: "Terminal", href: "/engineer" },
+  { label: "Community", href: "/community" },
+] as const;

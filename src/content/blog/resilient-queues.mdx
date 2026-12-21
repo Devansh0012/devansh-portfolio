@@ -27,6 +27,11 @@ We landed on a solution that combined *bucketed priority queues*, *token buckets
 
 ### 1. Per-tenant priority queues
 
+<QueueDiagram />
+
+<details>
+<summary>View the routing diagram source</summary>
+
 ```mermaid
 graph TD;
   A(Event Gateway) -->|route| B{Tenant Router};
@@ -35,6 +40,8 @@ graph TD;
   C1 --> D1[Workers]
   C2 --> D2[Workers]
 ```
+
+</details>
 
 Queues were now segmented by tenant and annotated with cost metadata. The scheduler pulled from queues round-robin style, but skipped any tenant that exceeded its cost budget. That meant a single noisy neighbor couldn’t suffocate the rest.
 

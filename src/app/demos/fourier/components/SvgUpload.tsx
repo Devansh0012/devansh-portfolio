@@ -45,20 +45,20 @@ export default function SvgUpload({ onCommit }: Props) {
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
-        className="w-full flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-white/15 bg-white/5 px-4 py-10 text-sm text-neutral-300 hover:bg-white/10 hover:border-white/25 transition-colors"
+        className="w-full flex flex-col items-center justify-center gap-2 rounded border border-dashed border-rule bg-wash px-4 py-10 text-sm text-ink hover:bg-ink/15 hover:border-rule transition-colors"
       >
-        <Upload className="h-5 w-5 text-cyan-400" />
+        <Upload className="h-5 w-5 text-tech" />
         <span>Click to upload SVG</span>
-        <span className="text-[11px] text-neutral-500">
+        <span className="text-[11px] text-muted">
           Single-path silhouettes work best
         </span>
       </button>
       {filename && (
-        <p className="text-xs text-neutral-400">
-          Loaded: <span className="text-white">{filename}</span>
+        <p className="text-xs text-muted">
+          Loaded: <span className="text-ink">{filename}</span>
         </p>
       )}
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-negative">{error}</p>}
     </div>
   );
 }

@@ -108,27 +108,28 @@ export default function FourierVisualizer() {
   const handleComplete = useCallback(() => setCompleted(true), []);
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="lab bg-paper text-ink">
       <DemoHeader
         title="Fourier Series Visualizer"
         description="Decompose any shape into rotating epicycles"
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-6 grid lg:grid-cols-[360px_1fr] gap-6">
-        <aside className="space-y-4">
-          <div className="rounded-lg border border-white/10 bg-white/5 overflow-hidden">
-            <div className="grid grid-cols-4 border-b border-white/10">
+      <div className="mx-auto max-w-6xl px-4 py-6 grid lg:grid-cols-[360px_1fr] gap-6">
+        <aside className="min-w-0 space-y-4">
+          <div className="rounded border border-rule bg-wash overflow-hidden">
+            <div className="grid grid-cols-4 border-b border-rule">
               {TABS.map(({ id, label, icon: Icon }) => {
                 const active = tab === id;
                 return (
                   <button
                     key={id}
+                    aria-pressed={active}
                     type="button"
                     onClick={() => setTab(id)}
                     className={`flex flex-col items-center gap-1 px-2 py-3 text-xs transition-colors ${
                       active
-                        ? "bg-cyan-400/10 text-cyan-300 border-b-2 border-cyan-400"
-                        : "text-neutral-400 hover:text-white hover:bg-white/5"
+                        ? "bg-tech/10 text-tech border-b-2 border-tech"
+                        : "text-muted hover:text-ink hover:bg-wash"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -145,11 +146,11 @@ export default function FourierVisualizer() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-white/5 p-4 space-y-4">
+          <div className="rounded border border-rule bg-wash p-4 space-y-4">
             <div>
-              <div className="flex justify-between text-xs text-neutral-400 mb-1">
+              <div className="flex justify-between text-xs text-muted mb-1">
                 <label htmlFor="fourier-epicycles">Epicycles</label>
-                <span className="text-white tabular-nums">{numEpicycles}</span>
+                <span className="text-ink tabular-nums">{numEpicycles}</span>
               </div>
               <input
                 id="fourier-epicycles"
@@ -158,13 +159,13 @@ export default function FourierVisualizer() {
                 max={Math.max(1, coefficients.length || 200)}
                 value={numEpicycles}
                 onChange={(e) => setNumEpicycles(Number(e.target.value))}
-                className="w-full py-2 accent-cyan-400"
+                className="w-full py-2 accent-tech"
               />
             </div>
             <div>
-              <div className="flex justify-between text-xs text-neutral-400 mb-1">
+              <div className="flex justify-between text-xs text-muted mb-1">
                 <label htmlFor="fourier-speed">Speed</label>
-                <span className="text-white tabular-nums">
+                <span className="text-ink tabular-nums">
                   {speed.toFixed(2)}×
                 </span>
               </div>
@@ -176,14 +177,14 @@ export default function FourierVisualizer() {
                 step={0.05}
                 value={speed}
                 onChange={(e) => setSpeed(Number(e.target.value))}
-                className="w-full py-2 accent-cyan-400"
+                className="w-full py-2 accent-tech"
               />
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setPlaying((p) => !p)}
-                className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-3 py-2 text-xs text-neutral-200 hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-rule bg-wash px-3 py-2 text-xs text-ink hover:bg-ink/15 transition-colors"
               >
                 {playing ? (
                   <Pause className="h-3.5 w-3.5" />
@@ -195,7 +196,7 @@ export default function FourierVisualizer() {
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-3 py-2 text-xs text-neutral-200 hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-rule bg-wash px-3 py-2 text-xs text-ink hover:bg-ink/15 transition-colors"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 {completed ? "Replay" : "Reset trace"}
@@ -203,20 +204,21 @@ export default function FourierVisualizer() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-white/5 overflow-hidden">
-            <div className="grid grid-cols-2 border-b border-white/10">
+          <div className="rounded border border-rule bg-wash overflow-hidden">
+            <div className="grid grid-cols-2 border-b border-rule">
               {(["wasm", "js"] as const).map((b) => {
                 const active = backend === b;
                 const Icon = b === "wasm" ? Cpu : Code2;
                 return (
                   <button
                     key={b}
+                    aria-pressed={backend === b}
                     type="button"
                     onClick={() => setBackend(b)}
                     className={`flex items-center justify-center gap-2 px-2 py-3 text-xs transition-colors ${
                       active
-                        ? "bg-cyan-400/10 text-cyan-300 border-b-2 border-cyan-400"
-                        : "text-neutral-400 hover:text-white hover:bg-white/5"
+                        ? "bg-tech/10 text-tech border-b-2 border-tech"
+                        : "text-muted hover:text-ink hover:bg-wash"
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -227,31 +229,31 @@ export default function FourierVisualizer() {
             </div>
             <div className="p-4 space-y-2 text-xs">
               <div className="flex justify-between">
-                <span className="text-neutral-400">Active backend</span>
-                <span className="text-white tabular-nums">
+                <span className="text-muted">Active backend</span>
+                <span className="text-ink tabular-nums">
                   {timing?.backend === "wasm" ? "WASM" : timing?.backend === "js" ? "JS" : "…"}
                   {backend === "wasm" && timing?.backend === "js" && (
-                    <span className="text-amber-400 ml-1">(fallback)</span>
+                    <span className="text-accent ml-1">(fallback)</span>
                   )}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-400">DFT time</span>
-                <span className="text-white tabular-nums">
+                <span className="text-muted">DFT time</span>
+                <span className="text-ink tabular-nums">
                   {timing ? `${timing.ms.toFixed(2)} ms` : "—"}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-400">Coefficients</span>
-                <span className="text-cyan-300 tabular-nums">
+                <span className="text-muted">Coefficients</span>
+                <span className="text-tech tabular-nums">
                   {timing ? timing.coefficients.toLocaleString() : "—"}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-xs text-neutral-400 space-y-2">
-            <p className="text-neutral-300 font-medium">How it works</p>
+          <div className="rounded border border-rule bg-wash p-4 text-xs text-muted space-y-2">
+            <p className="text-ink font-medium">How it works</p>
             <p>
               The shape is sampled into {SAMPLE_COUNT} complex points and run
               through a Discrete Fourier Transform. Each coefficient becomes a
@@ -262,8 +264,8 @@ export default function FourierVisualizer() {
           </div>
         </aside>
 
-        <main className="space-y-4">
-          <div className="rounded-lg border border-white/10 bg-[#0a0a0a] p-4 flex items-center justify-center">
+        <div className="min-w-0 space-y-4">
+          <div className="rounded border border-rule bg-[#0a0a0a] p-4 flex items-center justify-center">
             <FourierCanvas
               coefficients={coefficients}
               ghostPath={normalizedPath}
@@ -292,7 +294,7 @@ export default function FourierVisualizer() {
               sampleCount={SAMPLE_COUNT}
             />
           )}
-        </main>
+        </div>
       </div>
     </div>
   );

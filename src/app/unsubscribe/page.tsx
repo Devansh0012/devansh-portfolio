@@ -9,30 +9,11 @@ import { buttonVariants } from "@/components/ui/Button";
 import { mailto } from "@/lib/site";
 import type { SubscriptionType } from "@/lib/supabase";
 
-/**
- * Unsubscribe flow.
- *
- * Brought onto the site's black palette (it was the last page still rendering
- * on `bg-slate-950` with blue links) and restructured around one idea: leaving
- * should be as frictionless as joining.
- *
- * Peak-End Rule cuts hardest here. This is the last interaction many
- * subscribers will ever have, and a grudging, guilt-tripping unsubscribe is
- * exactly the ending people remember. So: the destructive action is a single
- * clear button, the escape hatch is equally reachable, and the "sorry to see
- * you go" framing is dropped in favour of telling them precisely what changed
- * and how to come back.
- */
-
 function Shell({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-black text-white">
-      <div className="mx-auto flex max-w-2xl flex-col px-4 pb-24 pt-24">
-        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-12">
-          <h1 className="text-3xl font-semibold text-white">{title}</h1>
-          {children}
-        </div>
-      </div>
+    <div className="frame reading intro">
+      <h1 className="heading">{title}</h1>
+      {children}
     </div>
   );
 }
@@ -84,9 +65,9 @@ function UnsubscribeContent() {
   if (already) {
     return (
       <Shell title="You're already unsubscribed">
-        <p className="mt-4 text-neutral-300">
-          {email ? decodeURIComponent(email) : "That address"} isn&apos;t on the list, so there&apos;s
-          nothing to do here.
+        <p className="mt-4 text-ink">
+          {email ? email : "That address"} isn&apos;t on the list, so there&apos;s nothing to do
+          here.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href={returnPath} className={buttonVariants({ variant: "secondary" })}>
@@ -103,19 +84,17 @@ function UnsubscribeContent() {
   if (urlError) {
     return (
       <Shell title="That link didn't work">
-        <p className="mt-4 text-neutral-300">
+        <p className="mt-4 text-ink">
           {urlError === "missing-token"
             ? "The unsubscribe link was incomplete."
             : "This unsubscribe link is invalid or has expired."}
         </p>
-        {errorMessage && (
-          <p className="mt-2 text-sm text-neutral-500">{decodeURIComponent(errorMessage)}</p>
-        )}
+        {errorMessage && <p className="mt-2 text-sm text-muted">{errorMessage}</p>}
         {/* Tesler's Law: some complexity can't be removed — a broken token
             genuinely can't be resolved in the browser. What can be removed is
             the visitor's share of it, so the fallback is a one-click email
             with the subject pre-filled rather than "contact support". */}
-        <p className="mt-6 text-sm text-neutral-400">
+        <p className="mt-6 text-sm text-muted">
           Email me and I&apos;ll remove you manually — no reply needed from you beyond that.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -133,14 +112,14 @@ function UnsubscribeContent() {
   if (unsubscribed) {
     return (
       <Shell title="Unsubscribed">
-        <p className="mt-4 text-neutral-300">
+        <p className="mt-4 text-ink">
           You&apos;ve been removed from the {listName}. No further emails will be sent.
         </p>
-        <p className="mt-4 text-sm text-neutral-400">
+        <p className="mt-4 text-sm text-muted">
           Changed your mind? You can resubscribe any time from the{" "}
           <Link
             href={returnPath}
-            className="font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+            className="font-medium text-ink underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
           >
             {returnLabel}
           </Link>
@@ -160,14 +139,11 @@ function UnsubscribeContent() {
 
   return (
     <Shell title="Confirm unsubscribe">
-      <p className="mt-4 text-neutral-300">
-        Remove{" "}
-        <strong className="font-semibold text-white">
-          {email ? decodeURIComponent(email) : "your address"}
-        </strong>{" "}
+      <p className="mt-4 text-ink">
+        Remove <strong className="font-semibold text-ink">{email ? email : "your address"}</strong>{" "}
         from the {listName}?
       </p>
-      <p className="mt-3 text-sm text-neutral-400">
+      <p className="mt-3 text-sm text-muted">
         You&apos;ll stop receiving{" "}
         {type === "community"
           ? "community updates, early workshop access, and hackathon invites"
@@ -178,9 +154,9 @@ function UnsubscribeContent() {
       {error && (
         <p
           role="alert"
-          className="mt-6 flex items-start gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200"
+          className="mt-6 flex items-start gap-2 rounded border border-red-500/30 bg-red-500/10 p-4 text-sm text-negative"
         >
-          <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+          <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-negative" />
           {error}
         </p>
       )}
@@ -188,9 +164,9 @@ function UnsubscribeContent() {
       {!token && (
         <p
           role="alert"
-          className="mt-6 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200"
+          className="mt-6 flex items-start gap-2 rounded border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-accent"
         >
-          <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+          <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
           This link is missing its confirmation token, so the button below is disabled. Use the
           unsubscribe link from the original email, or{" "}
           <a href={mailto("Please unsubscribe me")} className="underline underline-offset-4">
@@ -208,7 +184,7 @@ function UnsubscribeContent() {
           type="button"
           onClick={handleUnsubscribe}
           disabled={loading || !token}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-red-500/40 bg-red-500/15 px-5 text-sm font-semibold text-red-200 transition-colors hover:bg-red-500/25 disabled:pointer-events-none disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-red-500/40 bg-red-500/15 px-5 text-sm font-semibold text-negative transition-colors hover:bg-red-500/25 disabled:pointer-events-none disabled:opacity-50"
         >
           {loading ? (
             <>
@@ -232,7 +208,7 @@ export default function UnsubscribePage() {
     <Suspense
       fallback={
         <Shell title="Loading…">
-          <p className="mt-4 text-sm text-neutral-400">Checking your unsubscribe link.</p>
+          <p className="mt-4 text-sm text-muted">Checking your unsubscribe link.</p>
         </Shell>
       }
     >

@@ -395,7 +395,7 @@ export default function UlamScene(props: SceneProps) {
 
   return (
     <div
-      className="relative w-full h-[560px] rounded-lg overflow-hidden bg-[#05070d] border border-white/10 cursor-grab active:cursor-grabbing select-none touch-none"
+      className="relative w-full h-[560px] rounded overflow-hidden bg-[#05070d] border border-rule cursor-grab active:cursor-grabbing select-none touch-none"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -422,7 +422,7 @@ export default function UlamScene(props: SceneProps) {
           <SpiralMeshes {...props} />
         </RotatingGroup>
       </Canvas>
-      <div className="pointer-events-none absolute bottom-3 left-3 text-[11px] text-neutral-500">
+      <div className="pointer-events-none absolute bottom-3 left-3 text-xs text-neutral-300">
         drag to rotate · scroll to zoom
       </div>
     </div>

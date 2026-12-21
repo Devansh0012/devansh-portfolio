@@ -1,309 +1,193 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------------------------------------------------------------------------
-   Design tokens
-   One source of truth for surface, text, border, motion, and focus values so
-   every page reads as the same system (Law of Similarity / Uniform
-   Connectedness). Components should reference these instead of inventing
-   one-off slate/cyan values.
---------------------------------------------------------------------------- */
 :root {
-  color-scheme: dark;
-
-  /* Monochromatic black theme */
-  --background-primary: #000000;
-  --background-secondary: #0a0a0a;
-  --background-tertiary: #111111;
-
-  --surface-glass: rgba(10, 10, 10, 0.6);
-  --surface-card: rgba(20, 20, 20, 0.4);
-  --surface-hover: rgba(30, 30, 30, 0.6);
-
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.24);
-
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1a1;
-  --text-tertiary: #737373;
-  --text-muted: #525252;
-
-  --accent-primary: #ffffff;
-  --accent-secondary: #d4d4d4;
-
-  /* Engineer-surface accent (terminal, demos). Kept in one place so the
-     "technical" areas of the site stay internally consistent. */
-  --accent-technical: #22d3ee;
-
-  /* Motion scale. Doherty Threshold: interface feedback should land well
-     under 400ms, so nothing an interaction depends on runs longer than 300ms. */
-  --motion-instant: 90ms;
-  --motion-fast: 160ms;
-  --motion-base: 240ms;
-  --motion-slow: 400ms;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-
-  /* Focus ring: must be clearly visible against a black background. */
-  --focus-ring: rgba(255, 255, 255, 0.9);
-
-  /* Sticky offset, so anchored headings never hide under the navbar. */
-  --nav-height: 4rem;
-
-  --radius: 0.625rem;
+  color-scheme: light;
+  --paper: #faf8f2;
+  --ink: #24241f;
+  --muted: #625f56;
+  --rule: #d3cec1;
+  --wash: #f2efe7;
+  --accent: #a2371d;
+  --positive: #16654f;
+  --negative: #ad2924;
+  --technical: #096877;
+  --nav-height: 4.5rem;
 }
-
-/* shadcn token surface. Defined dark-first so a missing `.dark` class can never
-   flash a white page (the previous :root values were the light palette). */
-:root,
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  color-scheme: dark;
+  --paper: #14191d;
+  --ink: #f4f0e7;
+  --muted: #b3b9bd;
+  --rule: #3b4349;
+  --wash: #1d242a;
+  --accent: #ffa481;
+  --positive: #83dfb9;
+  --negative: #ff9b92;
+  --technical: #89e8da;
 }
 
-html {
-  /* Only smooth-scroll for users who haven't asked for reduced motion; the
-     media query below turns this off again. */
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-height) + 1rem);
-  -webkit-text-size-adjust: 100%;
+@theme inline {
+  --font-sans: var(--font-geist-sans), Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-wash: var(--wash);
+  --color-accent: var(--accent);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-tech: var(--technical);
 }
 
-body {
-  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  min-height: 100vh;
-  /* Decorative absolutely-positioned layers must never make the page pan
-     sideways on mobile. */
-  overflow-x: hidden;
-}
-
-a {
-  text-decoration: none;
-}
-
-::selection {
-  background-color: rgba(255, 255, 255, 0.2);
-  color: inherit;
-}
-
-/* ---------------------------------------------------------------------------
-   Focus visibility
-   A keyboard user must always be able to see where they are. The previous
-   ring (white/20) was effectively invisible on black.
---------------------------------------------------------------------------- */
-:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* ---------------------------------------------------------------------------
-   Skip link (Jakob's Law: keyboard users expect this as the first tab stop)
---------------------------------------------------------------------------- */
-.skip-link {
-  position: fixed;
-  top: 0.5rem;
-  left: 0.5rem;
-  z-index: 200;
-  transform: translateY(-150%);
-  border-radius: 9999px;
-  background: #ffffff;
-  color: #000000;
-  padding: 0.625rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  transition: transform var(--motion-fast) var(--ease-out);
-}
-
-.skip-link:focus-visible {
-  transform: translateY(0);
-  outline-offset: 3px;
-}
-
-/* ---------------------------------------------------------------------------
-   Transitions
-   Scoped to elements that actually respond to input. The previous rule applied
-   a transition to *every* element on the page, which forced needless style
-   recalculation and made animated regions (canvas overlays, star fields) jitter.
---------------------------------------------------------------------------- */
-a,
-button,
-summary,
-input,
-select,
-textarea,
-[role="button"],
-[role="tab"],
-[data-interactive] {
-  transition:
-    color var(--motion-fast) var(--ease-out),
-    background-color var(--motion-fast) var(--ease-out),
-    border-color var(--motion-fast) var(--ease-out),
-    opacity var(--motion-fast) var(--ease-out),
-    box-shadow var(--motion-base) var(--ease-out),
-    transform var(--motion-base) var(--ease-out);
-}
-
-/* ---------------------------------------------------------------------------
-   Typography helpers
---------------------------------------------------------------------------- */
-h1,
-h2,
-h3 {
-  text-wrap: balance;
-}
-
-p,
-li {
-  text-wrap: pretty;
-}
-
-.text-glow {
-  text-shadow: 0 0 30px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.15);
-}
-
-/* Comfortable measure for long-form reading (~65-75 characters). */
-.measure {
-  max-width: 68ch;
-}
-
-/* Section label above a heading. Consistent across pages so users learn it. */
-.eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-/* ---------------------------------------------------------------------------
-   Hit targets (Fitts's Law)
-   Anything tappable should be at least 44x44 CSS px on touch devices.
---------------------------------------------------------------------------- */
-/* Sizing only — deliberately no `display`. Tailwind's utilities live in
-   `@layer utilities`, and unlayered rules beat layered ones in the cascade, so
-   setting `display` here would silently defeat `md:hidden` and friends on any
-   element that also uses this class. Callers bring their own display utility. */
-.tap-target {
-  min-height: 44px;
-  min-width: 44px;
-}
-
-@media (pointer: coarse) {
-  [data-nav] {
-    min-height: 44px;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Surfaces (Law of Common Region — a bounded area reads as one group)
---------------------------------------------------------------------------- */
-.glass {
-  background: var(--surface-glass);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--border-glass);
-}
-
-.glass-card {
-  background: var(--surface-card);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border-subtle);
-}
-
-.glass-hover:hover {
-  background: var(--surface-hover);
-  border-color: var(--border-glass);
-}
-
-/* Reading-progress bar (Goal-Gradient Effect) */
-.reading-progress {
-  transform-origin: 0 50%;
-  transition: transform var(--motion-instant) linear;
-}
-
-/* ---------------------------------------------------------------------------
-   Heading anchor links in articles
-   Present but quiet: revealed on hover of the heading, and always visible on
-   keyboard focus so it can't become a mouse-only feature.
---------------------------------------------------------------------------- */
-.anchor-link {
-  /* Padded out to a usable target: a bare "#" glyph is about 10x26px, well
-     under the ~32px minimum, and it's the kind of control people aim at
-     imprecisely (Fitts's Law). */
-  display: inline-block;
-  min-width: 32px;
-  padding: 0 0.5rem;
-  margin-left: 0.25ch;
-  text-align: center;
-  color: var(--text-muted);
-  opacity: 0;
-  text-decoration: none;
-  transition: opacity var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out);
-}
-
-h1:hover > .anchor-link,
-h2:hover > .anchor-link,
-h3:hover > .anchor-link,
-h4:hover > .anchor-link,
-.anchor-link:focus-visible {
-  opacity: 1;
-}
-
-.anchor-link:hover {
-  color: var(--text-primary);
-}
-
-@media (pointer: coarse) {
-  /* No hover on touch, so the affordance would otherwise be unreachable. */
-  .anchor-link {
-    opacity: 0.4;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Reduced motion
-   Everything decorative stops; nothing functional disappears. Covers the
-   border beams, gravity stars, canvas reveals, and Framer Motion transitions.
---------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   html {
-    scroll-behavior: auto;
+    scroll-padding-top: calc(var(--nav-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
   }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  a,
+  button,
+  input,
+  select {
+    transition:
+      color 0.15s,
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+  a,
+  button,
+  summary {
+    text-underline-offset: 0.22em;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input {
+    accent-color: var(--technical);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 23%, transparent);
+  }
+}
 
+@layer components {
+  .frame {
+    width: min(100% - 2.5rem, 64rem);
+    margin-inline: auto;
+  }
+  .reading {
+    max-width: 44rem;
+    overflow-wrap: anywhere;
+  }
+  .skip-link {
+    @apply fixed left-3 top-3 z-[100] -translate-y-[160%] bg-ink text-paper px-4 py-3 focus:translate-y-0;
+  }
+  .tap-target {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center;
+  }
+  .nav-link {
+    @apply inline-flex items-center min-h-11 text-[.94rem] hover:text-accent hover:underline;
+  }
+  .nav-link[aria-current] {
+    @apply text-accent underline decoration-2;
+  }
+  .text-link {
+    @apply text-accent font-medium underline decoration-accent/35 hover:decoration-accent;
+  }
+  .actions {
+    @apply flex flex-wrap items-center gap-x-6 gap-y-1 text-[.94rem];
+  }
+  .actions > a {
+    @apply text-accent inline-flex items-center gap-1 min-h-11 font-medium underline decoration-accent/35 hover:decoration-accent;
+  }
+  .display {
+    @apply font-serif font-normal leading-[1.03] tracking-[-0.045em];
+    font-size: clamp(2.75rem, 6vw, 4.75rem);
+  }
+  .heading {
+    @apply font-serif font-normal leading-[1.12] tracking-[-0.035em];
+    font-size: clamp(1.8rem, 3vw, 2.2rem);
+  }
+  .intro {
+    @apply py-9 md:py-14;
+  }
+  .lead {
+    @apply mt-4 max-w-[60ch] text-lg leading-relaxed tracking-[-.015em] md:text-xl;
+  }
+  .meta {
+    @apply font-mono text-[.815rem] text-muted leading-relaxed;
+  }
+  .index-row {
+    @apply grid items-baseline gap-x-6 gap-y-2 border-t border-rule py-5 md:grid-cols-[10rem_1fr];
+  }
+  .anchor-link {
+    @apply ml-1 inline-block px-2 text-muted hover:text-accent;
+  }
+  @media (hover: hover) {
+    .anchor-link {
+      opacity: 0;
+    }
+    :is(h1, h2, h3, h4):hover .anchor-link,
+    .anchor-link:focus-visible {
+      opacity: 1;
+    }
+  }
+  .reading-progress {
+    transform-origin: left;
+  }
+  .lab button {
+    min-height: 2.75rem;
+  }
+  .lab input[type="range"] {
+    min-height: 2.75rem;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+  .lab button:focus-visible {
+    outline: 2px solid var(--technical);
+  }
+  .lab :is(button, input, select) {
+    max-width: 100%;
+  }
+  .lab :is(button, select, input):enabled:hover {
+    border-color: var(--technical);
+  }
+  .lab :is(button, select, input):disabled {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
@@ -312,68 +196,7 @@ h4:hover > .anchor-link,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-
-  /* Purely decorative motion layers are removed outright rather than run
-     instantly, so they don't leave a static artifact behind. */
   [data-decorative-motion] {
     display: none !important;
-  }
-
-  .text-glow {
-    text-shadow: none;
-  }
-}
-
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --animate-border-beam: border-beam calc(var(--duration) * 1s) infinite linear;
-
-  @keyframes border-beam {
-    100% {
-      offset-distance: 100%;
-    }
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
   }
 }

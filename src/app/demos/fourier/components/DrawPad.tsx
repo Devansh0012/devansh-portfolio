@@ -95,9 +95,9 @@ export default function DrawPad({ onCommit }: Props) {
 
   return (
     <div className="space-y-3">
-      <div className="rounded-lg border border-white/10 overflow-hidden">
+      <div className="rounded border border-rule overflow-hidden">
         <canvas
-          ref={canvasRef}
+          aria-label="Draw a closed shape here, or use the Text, SVG or Image tabs" ref={canvasRef}
           onPointerDown={start}
           onPointerMove={move}
           onPointerUp={end}
@@ -105,11 +105,11 @@ export default function DrawPad({ onCommit }: Props) {
           className="w-full h-64 touch-none cursor-crosshair"
         />
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={clear}
-          className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-3 py-2 text-xs text-neutral-300 hover:bg-white/10 transition-colors"
+          className="inline-flex flex-wrap items-center gap-2 rounded-md border border-rule bg-wash px-3 py-2 text-xs text-ink hover:bg-ink/15 transition-colors"
         >
           <Eraser className="h-3.5 w-3.5" />
           Clear
@@ -118,12 +118,12 @@ export default function DrawPad({ onCommit }: Props) {
           type="button"
           onClick={commit}
           disabled={!hasPath}
-          className="inline-flex items-center gap-2 rounded-md border border-cyan-400/30 bg-cyan-400/10 px-3 py-2 text-xs font-medium text-cyan-300 hover:bg-cyan-400/20 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className="inline-flex flex-wrap items-center gap-2 rounded-md border border-tech/30 bg-tech/10 px-3 py-2 text-xs font-medium text-tech hover:bg-tech/20 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <Check className="h-3.5 w-3.5" />
           Use this drawing
         </button>
-        <p className="ml-auto text-xs text-neutral-500">
+        <p className="ml-auto text-xs text-muted">
           Draw a closed shape — release to confirm
         </p>
       </div>

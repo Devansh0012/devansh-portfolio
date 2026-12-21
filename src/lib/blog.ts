@@ -57,7 +57,7 @@ export async function getAllPosts(): Promise<BlogSummary[]> {
     })
   );
 
-  return posts.sort((a, b) => (a.date > b.date ? -1 : 1));
+  return posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
 export async function getPostBySlug(slug: string): Promise<BlogPost> {

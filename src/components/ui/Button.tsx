@@ -10,25 +10,13 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const base =
-  // Law of Prägnanz: one simple, repeated pill shape for every action on the
-  // site, so "this is clickable" needs no re-learning per page.
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold " +
-  "transition-all duration-200 " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white " +
-  "disabled:pointer-events-none disabled:opacity-50 " +
-  // Fitts's Law: guarantee a comfortable touch target regardless of label length.
-  "min-h-[44px]";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded font-medium disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  // Von Restorff Effect: exactly one high-contrast fill. If every action is
-  // white-on-black, nothing reads as *the* next step, so `primary` is reserved
-  // for the single most important action in a view.
-  primary:
-    "bg-white text-black border border-white hover:bg-neutral-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-white/20 active:translate-y-0",
-  secondary:
-    "bg-white/10 text-white border border-white/20 hover:bg-white/20 hover:border-white/40 hover:-translate-y-0.5 active:translate-y-0",
-  ghost: "text-white hover:bg-white/10",
-  outline: "border border-white/20 text-white hover:bg-white/5 hover:border-white/40",
+  primary: "bg-ink text-paper hover:bg-accent",
+  secondary: "bg-wash text-ink hover:bg-ink/10",
+  ghost: "text-ink hover:bg-wash",
+  outline: "border border-muted text-ink hover:bg-wash",
 };
 
 const sizes: Record<Size, string> = {
@@ -69,7 +57,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       className={buttonVariants({ variant, size, className })}
       {...props}
     />
-  )
+  ),
 );
 
 Button.displayName = "Button";
